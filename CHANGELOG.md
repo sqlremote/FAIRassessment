@@ -3,6 +3,35 @@
 Rule pack versions use `YYYY.MM.N`. The pack version lives in `rules/_meta.json` and is
 carried into `AssessmentRules.json` on build.
 
+## 2026.12.1 — 2026-12-21
+
+164 rules across 16 areas (140 `documented`, 24 `inferred`), 35 sources, still 8 blockers.
+
+**Added**
+
+- `src/precheck.py` and 22 pre-checks: a read-only check that data agents, Fabric IQ ontologies and
+  Copilot Studio are enabled. Also shown in the console and the workbook.
+- New area `ontology` (weight 6) with 14 rules, `IQO-001` to `IQO-014`.
+- 12 rules for running agents in production: `AGT-011` to `AGT-016`, `INS-006`, `MET-011`,
+  `SEC-009`, `PRF-009` to `PRF-011`. They cover runtime and model changes, Copilot Studio,
+  instruction placement, glossary sync, Direct Lake fallback and time per layer.
+- Tests for the pre-check, run in CI.
+
+**Changed**
+
+- `AGT-001` no longer applies to semantic model sources, which do not support data source instructions.
+- `AGT-002` notes the preview of example queries for semantic models.
+- `AGT-008` now covers Microsoft changing the data agent's model.
+- `MET-006` and `MET-007` use the February 2027 Q&A retirement date and allow for the replacement setting.
+- `TEN-004` and `TEN-005` note the January 2027 retirement of standalone Copilot.
+- `VER-001` corrected: a data agent uses a verified answer to guide its query and does not return the visual.
+- Broad-scan triage has 10 steps. `INS-002` was added for semantic models.
+
+**Upgrading**
+
+- Scores are not directly comparable with `2026.09.1`. Re-score old evidence first.
+- Mark `IQO-` rules `na` when Fabric IQ is not in scope.
+
 ## 2026.09.1 — 2026-09-10
 
 Initial draft.

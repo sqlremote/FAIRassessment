@@ -154,6 +154,7 @@ def build(cfg, path):
         ("Purpose", cfg["description"]),
         ("", ""),
         ("HOW TO USE", ""),
+        ("0", "Start with the Pre-check tab to confirm the features are switched on."),
         ("1", "Work through one area tab at a time. Each row is one rule."),
         ("2", "Set the yellow Result cell on every row: pass, partial, fail, na, or unknown."),
         ("3", "Record where the evidence lives, who owns the fix, and the target date in the other yellow cells."),
@@ -184,6 +185,33 @@ def build(cfg, path):
         if v and len(str(v)) > 90:
             ws.row_dimensions[r].height = 30
         r += 1
+
+    # ---------------- Pre-check (not scored)
+    pw = wb.create_sheet("Pre-check")
+    pw["A1"] = "Enablement pre-check - complete before scoring. Not part of the score."
+    pw["A1"].font = TITLE_FONT
+    ph = [("Check", 10), ("What to confirm", 58), ("Type", 15), ("Needed for", 26), ("Need", 13),
+          ("How or when", 62), ("Fix", 44), ("Rules", 14), ("Status", 12), ("Evidence / notes", 40)]
+    for i, (h, w) in enumerate(ph, start=1):
+        c = pw.cell(row=3, column=i, value=h)
+        c.fill, c.font = HDR_FILL, HDR_FONT
+        pw.column_dimensions[get_column_letter(i)].width = w
+    for r, p in enumerate(cfg["prechecks"], start=4):
+        how = p.get("when") or (p["owner"] + ": " if p.get("owner") else "") + p["how"]
+        vals = [p["id"], p["title"], p["kind"], ", ".join(p["surfaces"]), p["need"], how,
+                p.get("fix", ""), ", ".join(p["ruleIds"]), "unknown", ""]
+        for i, v in enumerate(vals, start=1):
+            c = pw.cell(row=r, column=i, value=v)
+            c.font, c.border = BODY, BOX
+            c.alignment = Alignment(vertical="top", wrap_text=True)
+        for i in (9, 10):
+            pw.cell(row=r, column=i).fill = INPUT_FILL
+        pw.row_dimensions[r].height = 42
+    plast = 3 + len(cfg["prechecks"])
+    pdv = DataValidation(type="list", formula1='"unknown,pass,fail,na"', allow_blank=False)
+    pw.add_data_validation(pdv)
+    pdv.add(f"I4:I{plast}")
+    pw.freeze_panes = "C4"
 
     # ---------------- Scoring (live formulas)
     sc = wb.create_sheet("Scoring")
@@ -367,6 +395,6 @@ def build(cfg, path):
 
 if __name__ == "__main__":
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    cfg = json.load(open(os.path.join(root, "AssessmentRules.json")))
+    cfg = json.load(open(os.path.join(root, "AssessmentRules.json"), encoding="utf-8"))
     p = build(cfg, os.path.join(root, "AssessmentRules.xlsx"))
     print("wrote", p)

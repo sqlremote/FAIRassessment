@@ -1,11 +1,11 @@
 {
   "$schema": "./assessment-rules.schema.json",
-  "specVersion": "1.0.0",
+  "specVersion": "1.1.0",
   "packId": "fabric-ai-readiness",
   "packName": "Fabric AI Readiness Assessment",
-  "packVersion": "2026.09.1",
-  "updated": "2026-09-10",
-  "description": "Config-driven rule pack measuring enablement, usage, response validity/relevance and performance posture for Power BI Copilot and Microsoft Fabric data agents. Designed so that AI query generation is narrowly scoped and grounded rather than broad-scanning an unconstrained schema.",
+  "packVersion": "2026.12.1",
+  "updated": "2026-12-21",
+  "description": "Config-driven rule pack measuring enablement, usage, response validity/relevance and performance posture for Power BI Copilot, Microsoft Fabric data agents, Fabric IQ ontologies and the Copilot Studio agents built on them. Designed so that AI query generation is narrowly scoped and grounded rather than broad-scanning an unconstrained schema.",
   "maintainer": "marydev@microsoft.com",
   "extensionPoints": {
     "customRuleFiles": [
@@ -77,7 +77,8 @@
     "agent": 10,
     "performance": 9,
     "validity": 10,
-    "operations": 6
+    "operations": 6,
+    "ontology": 6
   },
   "maturityLevels": [
     {
@@ -210,6 +211,100 @@
       "url": "https://github.com/microsoft/rag-experiment-accelerator",
       "retrieved": "2026-09-10",
       "note": "Source of the answer-relevance / context-precision / context-recall / MAP@k evaluation vocabulary and the sweep-and-measure tuning method adapted here."
+    },
+    "ms-agent-runtime": {
+      "title": "Fabric data agent runtime",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-science/data-agent-runtime",
+      "retrieved": "2026-12-21"
+    },
+    "ms-agent-dax-ga": {
+      "title": "Advanced NL2SQL and advanced DAX generation in Fabric data agents (generally available)",
+      "url": "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/advanced-nl2sql-and-advanced-dax-generation-in-fabric-data-agents-generally-avai/5374654",
+      "retrieved": "2026-12-21",
+      "note": "The post gives conflicting rollout dates (2 and 14 November 2026). Check the runtime behaviour you actually have."
+    },
+    "ms-agent-copilot-studio": {
+      "title": "Consume a Fabric data agent in Microsoft Copilot Studio (preview)",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-science/data-agent-microsoft-copilot-studio",
+      "retrieved": "2026-12-21"
+    },
+    "ms-cs-add-data-agent": {
+      "title": "Connect to a Microsoft Fabric data agent (preview) - Copilot Studio",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-agent-fabric-data-agent",
+      "retrieved": "2026-12-21"
+    },
+    "ms-cs-model-selection": {
+      "title": "Select a primary AI model for your agent - Copilot Studio",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-select-agent-model",
+      "retrieved": "2026-12-21"
+    },
+    "ms-ontology-tenant-settings": {
+      "title": "Ontology (preview) required tenant settings",
+      "url": "https://learn.microsoft.com/en-us/fabric/iq/ontology/overview-tenant-settings",
+      "retrieved": "2026-12-21",
+      "note": "Older ontology tutorials also list a Graph setting and a data agent item type setting that the current page does not name."
+    },
+    "ms-ontology-troubleshooting": {
+      "title": "Troubleshoot ontology (preview)",
+      "url": "https://learn.microsoft.com/en-us/fabric/iq/ontology/resources-troubleshooting",
+      "retrieved": "2026-12-21"
+    },
+    "ms-ontology-generate": {
+      "title": "Generate an ontology (preview) from a semantic model",
+      "url": "https://learn.microsoft.com/en-us/fabric/iq/ontology/concepts-generate",
+      "retrieved": "2026-12-21"
+    },
+    "ms-ontology-bind": {
+      "title": "Bind data in ontology (preview)",
+      "url": "https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-bind-data",
+      "retrieved": "2026-12-21"
+    },
+    "ms-ontology-mcp": {
+      "title": "Fabric IQ Ontology MCP (preview) - Copilot Studio",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-fabric-iq-ontology",
+      "retrieved": "2026-12-21"
+    },
+    "ms-ontology-training": {
+      "title": "From semantic models to enterprise ontology (training unit)",
+      "url": "https://learn.microsoft.com/en-gb/training/modules/fabric-prepare-semantic-layer/5-enterprise-ontology",
+      "retrieved": "2026-12-21"
+    },
+    "ms-tenant-settings-index": {
+      "title": "Tenant settings index",
+      "url": "https://learn.microsoft.com/fabric/admin/tenant-settings-index",
+      "retrieved": "2026-12-21"
+    },
+    "ms-api-tenant-settings": {
+      "title": "Fabric REST API: Tenants - List Tenant Settings",
+      "url": "https://learn.microsoft.com/en-us/rest/api/fabric/admin/tenants/list-tenant-settings",
+      "retrieved": "2026-12-21",
+      "note": "Read-only call used by src/precheck.py."
+    },
+    "ms-qna-retirement": {
+      "title": "Q&A for Power BI business users (retirement notice)",
+      "url": "https://learn.microsoft.com/en-us/power-bi/power-bi-q-and-a",
+      "retrieved": "2026-12-21"
+    },
+    "ms-standalone-copilot-retirement": {
+      "title": "MC1546429 - Power BI retiring standalone Copilot experiences (preview)",
+      "url": "https://mc.merill.net/message/MC1546429",
+      "retrieved": "2026-12-21",
+      "note": "Public mirror of a Microsoft 365 message center post. Confirm in your own message center."
+    },
+    "ms-directlake-how": {
+      "title": "How Direct Lake mode works",
+      "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-how-it-works",
+      "retrieved": "2026-12-21"
+    },
+    "ms-directlake-storage": {
+      "title": "Understand storage for Direct Lake semantic models",
+      "url": "https://learn.microsoft.com/en-gb/fabric/fundamentals/direct-lake-understand-storage",
+      "retrieved": "2026-12-21"
+    },
+    "ms-directlake-qp": {
+      "title": "Analyze query processing for Direct Lake semantic models",
+      "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-analyze-query-processing",
+      "retrieved": "2026-12-21"
     }
   },
   "areas": [
@@ -247,7 +342,7 @@
       "id": "metadata",
       "title": "Names, descriptions & linguistics",
       "weight": 11,
-      "ruleCount": 10
+      "ruleCount": 11
     },
     {
       "id": "measures",
@@ -265,7 +360,7 @@
       "id": "security",
       "title": "Security, RLS & compliance",
       "weight": 8,
-      "ruleCount": 8
+      "ruleCount": 9
     },
     {
       "id": "verified",
@@ -277,19 +372,19 @@
       "id": "instructions",
       "title": "AI instructions",
       "weight": 6,
-      "ruleCount": 5
+      "ruleCount": 6
     },
     {
       "id": "agent",
       "title": "Fabric data agent configuration",
       "weight": 10,
-      "ruleCount": 10
+      "ruleCount": 16
     },
     {
       "id": "performance",
       "title": "Performance & query efficiency",
       "weight": 9,
-      "ruleCount": 8
+      "ruleCount": 11
     },
     {
       "id": "validity",
@@ -302,6 +397,12 @@
       "title": "Operations, ALM & adoption",
       "weight": 6,
       "ruleCount": 7
+    },
+    {
+      "id": "ontology",
+      "title": "Fabric IQ & ontology",
+      "weight": 6,
+      "ruleCount": 14
     }
   ],
   "rules": [
@@ -429,7 +530,8 @@
       "impactIfViolated": "Standalone Copilot searches unprepared models and produces confident answers from models nobody has validated.",
       "sourceIds": [
         "ms-admin-portal-copilot",
-        "ms-copilot-enable-powerbi"
+        "ms-copilot-enable-powerbi",
+        "ms-standalone-copilot-retirement"
       ],
       "verified": "documented",
       "weightMultiplier": 1,
@@ -437,7 +539,8 @@
         "scope-reduction",
         "governance",
         "approved-for-copilot"
-      ]
+      ],
+      "notes": "Microsoft has announced retirement of the standalone Copilot preview in January 2027 (MC1546429). Mark n/a once it is gone from the tenant."
     },
     {
       "id": "TEN-005",
@@ -460,14 +563,16 @@
       "impactIfViolated": "Broad, ungrounded question surface exposed before models are ready.",
       "sourceIds": [
         "ms-admin-portal-copilot",
-        "ms-prepare-data-ai"
+        "ms-prepare-data-ai",
+        "ms-standalone-copilot-retirement"
       ],
       "verified": "documented",
       "weightMultiplier": 1,
       "tags": [
         "scope-reduction",
         "governance"
-      ]
+      ],
+      "notes": "Microsoft has announced retirement of the standalone Copilot preview in January 2027 (MC1546429). Mark n/a once it is gone from the tenant, and review the replacement Microsoft Copilot in Power BI setting instead."
     },
     {
       "id": "TEN-006",
@@ -2689,8 +2794,8 @@
     {
       "id": "MET-006",
       "area": "metadata",
-      "title": "Q&A is enabled on the semantic model",
-      "requirement": "Power BI Q&A must be enabled on every semantic model in scope for Prep for AI features and advanced DAX generation.",
+      "title": "Q&A, or its replacement indexing setting, is enabled on the semantic model",
+      "requirement": "Power BI Q&A must be enabled on every semantic model in scope for Prep for AI features and advanced DAX generation. Once Q&A retires, the replacement setting for instance value indexing must be enabled instead.",
       "rationale": "Stated as a hard prerequisite: you must enable Q&A on your semantic model. Advanced DAX generation requires the Q&A setting, which is on by default for Import and Direct Lake models but must be verified.",
       "severity": "blocker",
       "type": "enablement",
@@ -2700,28 +2805,30 @@
       ],
       "check": {
         "method": "api",
-        "how": "Check the Q&A setting on every in-scope semantic model.",
+        "how": "Check the Q&A setting on every in-scope semantic model. After the February 2027 retirement, check the replacement instance value indexing setting named in the current semantic model best practices article.",
         "operator": "equals",
         "expected": "enabled"
       },
-      "remediation": "Enable Q&A in semantic model settings.",
+      "remediation": "Enable Q&A in semantic model settings. After retirement, enable the documented replacement setting.",
       "impactIfViolated": "Prep for AI features and instance-value-aware DAX generation do not function.",
       "sourceIds": [
         "ms-prepare-data-ai",
-        "ms-agent-semantic-model-bp"
+        "ms-agent-semantic-model-bp",
+        "ms-qna-retirement"
       ],
       "verified": "documented",
       "weightMultiplier": 1,
       "tags": [
         "enablement",
         "qna"
-      ]
+      ],
+      "notes": "Q&A experiences are scheduled to go away in February 2027. Do not fail a model for missing Q&A after that date; assess the replacement setting. Microsoft had not named that setting when this pack was updated."
     },
     {
       "id": "MET-007",
       "area": "metadata",
-      "title": "Q&A retirement in December 2026 is tracked as a dependency",
-      "requirement": "The roadmap must record that Q&A retires in December 2026 and that a replacement setting will carry instance value indexing forward, with an owner assigned to track the transition.",
+      "title": "Q&A retirement in February 2027 is tracked as a dependency",
+      "requirement": "The roadmap must record that Q&A retires in February 2027 and that a replacement setting will carry instance value indexing forward, with an owner assigned to track the transition.",
       "rationale": "Advanced DAX generation currently depends on the Q&A setting. A dated retirement of a dependency your AI surface relies on needs an owner before the date, not after.",
       "severity": "medium",
       "type": "governance",
@@ -2738,7 +2845,8 @@
       "remediation": "Add it to the platform dependency register and re-check the replacement setting each quarter.",
       "impactIfViolated": "A dated platform change lands unmanaged on a production AI surface.",
       "sourceIds": [
-        "ms-agent-semantic-model-bp"
+        "ms-agent-semantic-model-bp",
+        "ms-qna-retirement"
       ],
       "verified": "documented",
       "weightMultiplier": 1,
@@ -2747,11 +2855,12 @@
         "qna"
       ],
       "limit": {
-        "value": "2026-12",
+        "value": "2027-02",
         "unit": "date",
         "hard": true,
-        "description": "Announced Q&A retirement."
-      }
+        "description": "Announced Q&A retirement (moved from December 2026)."
+      },
+      "notes": "Originally announced for December 2026. The current Microsoft Learn Q&A article says February 2027; some Learn pages still show the old date."
     },
     {
       "id": "MET-008",
@@ -3091,7 +3200,7 @@
       "area": "verified",
       "title": "Verified answers exist for the highest-frequency questions",
       "requirement": "The most frequently asked and highest-consequence questions in the scope must be covered by verified answers rather than left to generation.",
-      "rationale": "A verified answer returns a curated visual instead of triggering DAX generation. It is the most direct fix for both latency and correctness on the questions that matter most, and it is the mechanism that stops repeated broad scans for the same recurring question.",
+      "rationale": "Verified answers are the most direct lever for correctness on the questions that matter most. In Copilot they return a curated visual. In a Fabric data agent the visual is not returned: a matching verified answer supplies the columns, measures and filters that guide DAX generation, so it improves accuracy and query shape rather than bypassing the query.",
       "severity": "critical",
       "type": "config",
       "appliesTo": [
@@ -3373,7 +3482,8 @@
         "instructions",
         "data-agent",
         "core"
-      ]
+      ],
+      "notes": "This also applies when Copilot Studio is the front end: instructions written there do not reach the Fabric DAX generator either. See INS-006."
     },
     {
       "id": "INS-003",
@@ -3472,8 +3582,8 @@
     {
       "id": "AGT-001",
       "area": "agent",
-      "title": "Data source instructions cover authoritative tables, joins, grain and default filters",
-      "requirement": "Each data source's instructions must state the authoritative tables per subject, the join keys and required join paths, the table grain and deduplication rules, the default filters such as current or active records only, date logic including fiscal calendars and time-zone assumptions, and any required calculations or output columns.",
+      "title": "Data source instructions cover tables, joins, grain and default filters (non-semantic-model sources)",
+      "requirement": "For each lakehouse, warehouse, SQL or KQL source, data source instructions must state the authoritative tables per subject, the join keys and required join paths, the table grain and deduplication rules, the default filters such as current or active records only, date logic including fiscal calendars and time-zone assumptions, and any required calculations or output columns.",
       "rationale": "This is the documented content list for data source instructions, and it is the most direct available control on generated query shape. Default filters in particular are what stops a query scanning full history when the user meant current records.",
       "severity": "critical",
       "type": "config",
@@ -3482,14 +3592,15 @@
       ],
       "check": {
         "method": "manual",
-        "how": "Review each source's instructions against the six documented content areas.",
+        "how": "Review each non-semantic-model source's instructions against the six documented content areas. For an agent whose only sources are semantic models or ontologies, record n/a and assess INS-001 to INS-006 instead.",
         "operator": "exists",
         "expected": "all six areas covered"
       },
       "remediation": "Write the instructions from the documented list, and be specific about default filters and grain.",
       "impactIfViolated": "The agent scans wide, joins wrong, double-counts on grain, and returns history when the user meant now.",
       "sourceIds": [
-        "ms-agent-best-practices"
+        "ms-agent-best-practices",
+        "ms-agent-semantic-model-bp"
       ],
       "verified": "documented",
       "weightMultiplier": 1,
@@ -3498,7 +3609,8 @@
         "data-agent",
         "performance",
         "core"
-      ]
+      ],
+      "notes": "Power BI semantic models do not support data source instructions or descriptions; put that guidance in Prep for AI. Do not fail a semantic-model-only agent on this rule."
     },
     {
       "id": "AGT-002",
@@ -3537,7 +3649,8 @@
         "value": 100,
         "unit": "example queries per data source",
         "hard": true
-      }
+      },
+      "notes": "Example queries for Power BI semantic model sources are in preview. They require either no Prep data for AI settings on the model, or importing its supported settings first; verified answers are not imported or converted to examples. Choose one approach per model deliberately."
     },
     {
       "id": "AGT-003",
@@ -3706,9 +3819,9 @@
     {
       "id": "AGT-008",
       "area": "agent",
-      "title": "The underlying LLM cannot be changed - accept and design around it",
-      "requirement": "Design decisions must not assume the ability to substitute the model behind a Fabric data agent.",
-      "rationale": "Documented limitation. Where model behaviour is unacceptable, the levers are schema, instructions, examples and verified answers - not the model.",
+      "title": "The Fabric data agent's LLM is Microsoft-managed - design and test around it",
+      "requirement": "Design decisions must not assume the ability to choose the model behind a Fabric data agent, and must assume Microsoft will change that model.",
+      "rationale": "Documented limitation: the LLM cannot be changed by the customer. Microsoft does upgrade it - the November 2026 rollout moved the standard runtime to a newer model by default, with no opt-in. The levers you own are schema, instructions, examples and verified answers.",
       "severity": "low",
       "type": "limit",
       "appliesTo": [
@@ -3716,21 +3829,23 @@
       ],
       "check": {
         "method": "manual",
-        "how": "Confirm no architecture decision depends on model substitution.",
+        "how": "Confirm no architecture decision depends on model substitution, and that the regression test in AGT-011 covers Microsoft-driven model changes.",
         "operator": "exists",
         "expected": "documented"
       },
-      "remediation": "Direct tuning effort at the grounding configuration instead.",
-      "impactIfViolated": "Effort spent on an option that does not exist.",
+      "remediation": "Direct tuning effort at the grounding configuration and keep a golden set ready to re-run.",
+      "impactIfViolated": "Effort spent on an option that does not exist, or behaviour changes that nobody detects.",
       "sourceIds": [
-        "ms-concept-data-agent"
+        "ms-concept-data-agent",
+        "ms-agent-dax-ga"
       ],
       "verified": "documented",
       "weightMultiplier": 1,
       "tags": [
         "data-agent",
         "limit"
-      ]
+      ],
+      "notes": "This is about the Fabric data agent only. A Copilot Studio agent in front of it does have a selectable model: see AGT-012."
     },
     {
       "id": "AGT-009",
@@ -4670,7 +4785,1242 @@
         "operations",
         "monitoring"
       ]
+    },
+    {
+      "id": "IQO-001",
+      "area": "ontology",
+      "title": "Ontology tenant settings are enabled for the people building it",
+      "requirement": "'Users can create Fabric items' and 'Users can create Ontology (preview) items' must be enabled for the ontology builders. If a data agent will use the ontology, the data agent tenant settings must be enabled too.",
+      "rationale": "Microsoft names a missing tenant setting as the most common cause of failure when creating an ontology item.",
+      "severity": "critical",
+      "type": "enablement",
+      "appliesTo": [
+        "fabric-iq-ontology"
+      ],
+      "check": {
+        "method": "admin-portal",
+        "how": "Run src/precheck.py, or check OneLake catalog > Govern > Configurations > Tenant settings. If a setting is scoped to security groups, confirm the builders are members.",
+        "operator": "exists",
+        "expected": "both settings enabled for the builder group"
+      },
+      "remediation": "Have a Fabric admin enable both settings, scoped to the pilot group, then allow time for the change to take effect.",
+      "impactIfViolated": "Ontology items, and any agent grounded on them, cannot be created.",
+      "sourceIds": [
+        "ms-ontology-tenant-settings",
+        "ms-ontology-troubleshooting",
+        "ms-tenant-settings-index",
+        "ms-api-tenant-settings"
+      ],
+      "verified": "documented",
+      "weightMultiplier": 1,
+      "tags": [
+        "fabric-iq",
+        "ontology",
+        "enablement",
+        "precheck"
+      ],
+      "notes": "Older Microsoft tutorials also list 'User can create Graph (preview)'. The current settings page does not. If your tenant shows it, enable it; if it does not, do not treat that as a failure."
+    },
+    {
+      "id": "IQO-002",
+      "area": "ontology",
+      "title": "Preview status is accepted before anything depends on the ontology",
+      "requirement": "The decision to use ontology (preview) or the Fabric IQ Ontology MCP server (preview) must be recorded with an owner, a fallback path and an agreed limit on production use.",
+      "rationale": "Microsoft states the MCP preview is not meant for production use and may have restricted functionality.",
+      "severity": "high",
+      "type": "governance",
+      "appliesTo": [
+        "fabric-iq-ontology"
+      ],
+      "check": {
+        "method": "manual",
+        "how": "Find the recorded decision. Confirm it names an owner, a fallback and which users may depend on it.",
+        "operator": "exists",
+        "expected": "recorded decision with owner and fallback"
+      },
+      "remediation": "Record the decision. Keep the semantic model path working as the fallback until general availability.",
+      "impactIfViolated": "A business process depends on a feature that can change or break without notice.",
+      "sourceIds": [
+        "ms-ontology-mcp"
+      ],
+      "verified": "documented",
+      "weightMultiplier": 1,
+      "tags": [
+        "fabric-iq",
+        "ontology",
+        "preview",
+        "governance"
+      ]
+    },
+    {
+      "id": "IQO-003",
+      "area": "ontology",
+      "title": "The semantic model's storage mode supports the bindings you need",
+      "requirement": "If the ontology is generated from a semantic model and needs data bindings, the model must use Direct Lake and the backing lakehouse workspace must allow inbound public access. Otherwise plan to bind to OneLake sources directly.",
+      "rationale": "Import and DirectQuery models can generate entity types and relationships but not data bindings, so the ontology looks complete and returns no data.",
+      "severity": "critical",
+      "type": "limit",
+      "appliesTo": [
+        "fabric-iq-ontology"
+      ],
+      "check": {
+        "method": "tmdl",
+        "how": "Record the storage mode of each source model and the inbound network setting of the lakehouse workspace.",
+        "operator": "exists",
+        "expected": "Direct Lake with inbound public access, or direct OneLake binding"
+      },
+      "remediation": "Bind entity types directly to lakehouse, warehouse or eventhouse tables when the model is Import or DirectQuery.",
+      "impactIfViolated": "An ontology with entity types but nothing behind them.",
+      "sourceIds": [
+        "ms-ontology-training",
+        "ms-ontology-troubleshooting"
+      ],
+      "verified": "documented",
+      "weightMultiplier": 1,
+      "tags": [
+        "fabric-iq",
+        "ontology",
+        "semantic-model",
+        "direct-lake"
+      ],
+      "notes": "The generation article was revised in late 2026 and no longer shows a mode table. Re-verify before advising a customer."
+    },
+    {
+      "id": "IQO-004",
+      "area": "ontology",
+      "title": "Data agents are not pointed at an ontology bound to a semantic model without a test",
+      "requirement": "Where a data agent uses an ontology as its source, the ontology's data bindings must point to OneLake tables, or the semantic model binding must be proven to work in this tenant.",
+      "rationale": "Microsoft lists a known issue: the data agent does not work with an ontology that uses semantic models for binding.",
+      "severity": "critical",
+      "type": "limit",
+      "appliesTo": [
+        "fabric-iq-ontology",
+        "fabric-data-agent"
+      ],
+      "check": {
+        "method": "manual",
+        "how": "For each ontology used by an agent, list its bindings. Flag any that point to a semantic model and run three known questions through the agent.",
+        "operator": "exists",
+        "expected": "OneLake bindings, or recorded test evidence"
+      },
+      "remediation": "Rebind to the underlying lakehouse or warehouse tables, or connect the agent straight to the semantic model.",
+      "impactIfViolated": "The agent fails or gives generic answers, and tuning instructions will not fix it.",
+      "sourceIds": [
+        "ms-ontology-troubleshooting",
+        "ms-ontology-generate"
+      ],
+      "verified": "documented",
+      "weightMultiplier": 1,
+      "tags": [
+        "fabric-iq",
+        "ontology",
+        "data-agent",
+        "known-issue"
+      ],
+      "notes": "Microsoft's pages are inconsistent: the generation article describes querying semantic models through the ontology. Test in the customer's tenant rather than relying on either page."
+    },
+    {
+      "id": "IQO-005",
+      "area": "ontology",
+      "title": "Bound tables are managed Delta tables without column mapping",
+      "requirement": "Lakehouse tables bound to the ontology must be managed, not external, and must not have Delta column mapping enabled.",
+      "rationale": "External tables and column-mapped tables are not supported. Fabric turns column mapping on automatically when column names contain spaces or certain special characters.",
+      "severity": "high",
+      "type": "limit",
+      "appliesTo": [
+        "fabric-iq-ontology"
+      ],
+      "check": {
+        "method": "api",
+        "how": "List bound tables with their type and Delta table properties. Look for external tables, delta.columnMapping.mode and column names with spaces or special characters.",
+        "operator": "exists",
+        "expected": "managed tables, no column mapping"
+      },
+      "remediation": "Write a clean managed copy with simple column names and bind to that. Avoid renaming tables after binding.",
+      "impactIfViolated": "The entity graph does not load or shows no data.",
+      "sourceIds": [
+        "ms-ontology-troubleshooting"
+      ],
+      "verified": "documented",
+      "weightMultiplier": 1,
+      "tags": [
+        "fabric-iq",
+        "ontology",
+        "lakehouse",
+        "delta"
+      ]
+    },
+    {
+      "id": "IQO-006",
+      "area": "ontology",
+      "title": "Every entity type has a valid key",
+      "requirement": "Each entity type must have a key defined on a string or integer property, and both ends of every relationship must have keys.",
+      "rationale": "Keys are what connect instances. Missing keys block relationship binding and leave the graph sparse.",
+      "severity": "high",
+      "type": "modeling",
+      "appliesTo": [
+        "fabric-iq-ontology"
+      ],
+      "check": {
+        "method": "manual",
+        "how": "List each entity type with its key and key type. Confirm key values are unique and not null in the source.",
+        "operator": "exists",
+        "expected": "string or integer key on every entity type"
+      },
+      "remediation": "Add or convert a key in ETL, then rebind.",
+      "impactIfViolated": "Relationships cannot be bound, and answers miss connected records.",
+      "sourceIds": [
+        "ms-ontology-bind",
+        "ms-ontology-troubleshooting"
+      ],
+      "verified": "documented",
+      "weightMultiplier": 1,
+      "tags": [
+        "fabric-iq",
+        "ontology",
+        "modeling"
+      ]
+    },
+    {
+      "id": "IQO-007",
+      "area": "ontology",
+      "title": "Decimal properties are modelled as Double",
+      "requirement": "Numeric properties that queries need must use Double rather than Decimal.",
+      "rationale": "Graph in Microsoft Fabric does not support the Decimal type, and queries return null for it.",
+      "severity": "medium",
+      "type": "limit",
+      "appliesTo": [
+        "fabric-iq-ontology"
+      ],
+      "check": {
+        "method": "manual",
+        "how": "List properties whose type is Decimal. Query one known value for each.",
+        "operator": "exists",
+        "expected": "no Decimal properties in query scope"
+      },
+      "remediation": "Recreate the property as Double and bind it again. Keep exact currency totals in the semantic model.",
+      "impactIfViolated": "Amounts come back empty, which looks like missing data.",
+      "sourceIds": [
+        "ms-ontology-troubleshooting"
+      ],
+      "verified": "documented",
+      "weightMultiplier": 1,
+      "tags": [
+        "fabric-iq",
+        "ontology",
+        "data-types"
+      ]
+    },
+    {
+      "id": "IQO-008",
+      "area": "ontology",
+      "title": "Ontology refresh is owned, scheduled and sized",
+      "requirement": "Someone must own refreshing the ontology after source data changes, and the graph refresh schedule must fit the capacity.",
+      "rationale": "New upstream rows are not visible until the ontology is refreshed, and graph refreshes consume capacity.",
+      "severity": "high",
+      "type": "operations",
+      "appliesTo": [
+        "fabric-iq-ontology"
+      ],
+      "check": {
+        "method": "metrics",
+        "how": "Compare the last ontology refresh with the last source load. Check graph refresh consumption in the Capacity Metrics app.",
+        "operator": "exists",
+        "expected": "refresh follows source loads within capacity"
+      },
+      "remediation": "Add the refresh to the load process, set a schedule users are told about, and reduce it if capacity is tight.",
+      "impactIfViolated": "Agents answer from stale data, or refreshes push the capacity over its limit.",
+      "sourceIds": [
+        "ms-ontology-bind",
+        "ms-ontology-troubleshooting"
+      ],
+      "verified": "documented",
+      "weightMultiplier": 1,
+      "tags": [
+        "fabric-iq",
+        "ontology",
+        "refresh",
+        "capacity"
+      ]
+    },
+    {
+      "id": "IQO-009",
+      "area": "ontology",
+      "title": "Entity and relationship names are unique, meaningful and documented",
+      "requirement": "Relationship names must be unique across the ontology, and entity types and relationships must use business names with descriptions.",
+      "rationale": "Duplicate relationship names are a known cause of natural language query errors, and vague names produce vague answers.",
+      "severity": "high",
+      "type": "naming",
+      "appliesTo": [
+        "fabric-iq-ontology"
+      ],
+      "check": {
+        "method": "manual",
+        "how": "Export the entity and relationship names. Look for duplicates, abbreviations and missing descriptions.",
+        "operator": "exists",
+        "expected": "unique, described business names"
+      },
+      "remediation": "Rename duplicates, for example 'customer places order' instead of a second 'has'.",
+      "impactIfViolated": "Natural language queries fail or return generic answers.",
+      "sourceIds": [
+        "ms-ontology-troubleshooting"
+      ],
+      "verified": "documented",
+      "weightMultiplier": 1,
+      "tags": [
+        "fabric-iq",
+        "ontology",
+        "naming"
+      ]
+    },
+    {
+      "id": "IQO-010",
+      "area": "ontology",
+      "title": "Aggregation questions over the ontology are tested",
+      "requirement": "The golden question set must include counts, sums and group-by questions for any data agent that uses an ontology source.",
+      "rationale": "Incorrect aggregation is a listed known issue, with a documented workaround instruction.",
+      "severity": "high",
+      "type": "validation",
+      "appliesTo": [
+        "fabric-iq-ontology",
+        "fabric-data-agent"
+      ],
+      "check": {
+        "method": "manual",
+        "how": "Run at least five aggregation questions and compare them with the semantic model's answers.",
+        "operator": "exists",
+        "expected": "aggregates match the trusted source"
+      },
+      "remediation": "Add the documented instruction 'Support group by in GQL' to the agent and re-test. Send totals to the semantic model if they still differ.",
+      "impactIfViolated": "Confident but wrong totals.",
+      "sourceIds": [
+        "ms-ontology-troubleshooting"
+      ],
+      "verified": "documented",
+      "weightMultiplier": 1,
+      "tags": [
+        "fabric-iq",
+        "ontology",
+        "data-agent",
+        "known-issue",
+        "validity"
+      ]
+    },
+    {
+      "id": "IQO-011",
+      "area": "ontology",
+      "title": "Certified measures stay in the semantic model",
+      "requirement": "Business calculations must have one home. Questions that depend on DAX measures or calculated columns must go to the semantic model, not be rebuilt in the ontology.",
+      "rationale": "An ontology describes entities, relationships and bound columns. Recreating measure logic there makes a second definition that can drift.",
+      "severity": "high",
+      "type": "modeling",
+      "appliesTo": [
+        "fabric-iq-ontology",
+        "fabric-data-agent"
+      ],
+      "check": {
+        "method": "manual",
+        "how": "List the measures behind the golden questions. Confirm each has one definition and that routing sends those questions to it.",
+        "operator": "exists",
+        "expected": "one definition per metric, with routing"
+      },
+      "remediation": "Use the ontology for meaning and relationships, and the semantic model for metrics. State that split in the agent instructions.",
+      "impactIfViolated": "Two answers to the same metric question.",
+      "sourceIds": [
+        "ms-ontology-generate",
+        "ms-ontology-training"
+      ],
+      "verified": "inferred",
+      "weightMultiplier": 1,
+      "tags": [
+        "fabric-iq",
+        "ontology",
+        "semantic-model",
+        "governance"
+      ]
+    },
+    {
+      "id": "IQO-012",
+      "area": "ontology",
+      "title": "Ontology MCP access uses user identity and avoids hard-coded tools",
+      "requirement": "Solutions calling the ontology MCP server must sign in as a user, and must not hard-code tool names or parameters.",
+      "rationale": "Service principal access is listed as unavailable, and Microsoft warns that preview tool names and parameters may change.",
+      "severity": "high",
+      "type": "security",
+      "appliesTo": [
+        "fabric-iq-ontology",
+        "copilot-studio"
+      ],
+      "check": {
+        "method": "manual",
+        "how": "Review each MCP client for its identity type and any fixed tool names. Confirm the user can access both the ontology and its sources.",
+        "operator": "exists",
+        "expected": "user identity, discovered tools"
+      },
+      "remediation": "Move unattended jobs to another path until service principals are supported. Discover tools at run time.",
+      "impactIfViolated": "Automation fails to sign in, or breaks when the preview changes.",
+      "sourceIds": [
+        "ms-ontology-mcp",
+        "ms-ontology-troubleshooting"
+      ],
+      "verified": "documented",
+      "weightMultiplier": 1,
+      "tags": [
+        "fabric-iq",
+        "ontology",
+        "mcp",
+        "security"
+      ]
+    },
+    {
+      "id": "IQO-013",
+      "area": "ontology",
+      "title": "Copilot Studio prerequisites for ontology MCP are in place",
+      "requirement": "Before building, confirm a paid F2 or P1 capacity, the ontology item enabled in the tenant, a Copilot Studio environment that allows the Fabric IQ Ontology MCP tools, and the required Microsoft 365 Copilot licence.",
+      "rationale": "These prerequisites sit with different admins, so one missing item stalls the build.",
+      "severity": "medium",
+      "type": "enablement",
+      "appliesTo": [
+        "fabric-iq-ontology",
+        "copilot-studio"
+      ],
+      "check": {
+        "method": "manual",
+        "how": "Work through the manual section of the pre-check with the Fabric, Power Platform and Microsoft 365 admins.",
+        "operator": "exists",
+        "expected": "all prerequisites confirmed"
+      },
+      "remediation": "Assign each gap to the admin who owns that service.",
+      "impactIfViolated": "The tool is missing or cannot connect in Copilot Studio.",
+      "sourceIds": [
+        "ms-ontology-mcp"
+      ],
+      "verified": "documented",
+      "weightMultiplier": 1,
+      "tags": [
+        "fabric-iq",
+        "ontology",
+        "mcp",
+        "enablement",
+        "precheck"
+      ]
+    },
+    {
+      "id": "IQO-014",
+      "area": "ontology",
+      "title": "The ontology solves a problem the semantic model does not",
+      "requirement": "There must be a written reason for adding an ontology, such as relationships that span domains, several source types, or shared meaning for multiple agents.",
+      "rationale": "An ontology adds a preview layer to build, refresh and secure. For one well-built semantic model it may add cost without improving answers.",
+      "severity": "medium",
+      "type": "governance",
+      "appliesTo": [
+        "fabric-iq-ontology"
+      ],
+      "check": {
+        "method": "manual",
+        "how": "Ask which golden questions fail today because of missing cross-domain meaning. Compare answers with and without the ontology.",
+        "operator": "exists",
+        "expected": "documented use case with test evidence"
+      },
+      "remediation": "If there is no such question, fix Prep for AI first and revisit the ontology later.",
+      "impactIfViolated": "More moving parts, with no better answers.",
+      "sourceIds": [
+        "practice"
+      ],
+      "verified": "inferred",
+      "weightMultiplier": 1,
+      "tags": [
+        "fabric-iq",
+        "ontology",
+        "architecture"
+      ]
+    },
+    {
+      "id": "AGT-011",
+      "area": "agent",
+      "title": "Runtime is recorded and the golden set is re-run after every runtime or model change",
+      "requirement": "For each published agent, the runtime it was published on must be recorded, and the golden set must be re-run whenever the runtime or underlying model changes.",
+      "rationale": "A published agent keeps the runtime selected at publish time. Microsoft also updates the standard runtime and its model by default, and advises customers to re-run evaluations when it does.",
+      "severity": "high",
+      "type": "operations",
+      "appliesTo": [
+        "fabric-data-agent"
+      ],
+      "check": {
+        "method": "manual",
+        "how": "Record standard or preview for the draft and the published version. Compare the date of the last golden set run with the latest runtime change.",
+        "operator": "exists",
+        "expected": "runtime recorded, evaluation newer than last change"
+      },
+      "remediation": "Re-run the baseline now, republish on the intended runtime, and remove workarounds that are no longer needed.",
+      "impactIfViolated": "Answers change with no change on your side, and nobody can say why.",
+      "sourceIds": [
+        "ms-agent-runtime",
+        "ms-agent-dax-ga"
+      ],
+      "verified": "documented",
+      "weightMultiplier": 1,
+      "tags": [
+        "data-agent",
+        "runtime",
+        "regression"
+      ]
+    },
+    {
+      "id": "AGT-012",
+      "area": "agent",
+      "title": "Model comparisons are run at the correct layer",
+      "requirement": "When answers differ 'between models', the team must record whether the Copilot Studio model or the Fabric data agent changed, and test each layer separately with the same questions.",
+      "rationale": "Copilot Studio offers a choice of orchestration model. The Fabric data agent does not. Changing the Copilot Studio model changes routing and wording, not the model that Fabric uses to write DAX.",
+      "severity": "high",
+      "type": "validation",
+      "appliesTo": [
+        "copilot-studio",
+        "fabric-data-agent"
+      ],
+      "check": {
+        "method": "manual",
+        "how": "Run about 20 golden questions directly against the data agent, then through Copilot Studio on each candidate model. Compare the generated query as well as the final answer.",
+        "operator": "exists",
+        "expected": "results recorded per layer and model"
+      },
+      "remediation": "Choose a generally available model for production, fix it, and change it only after a golden set run.",
+      "impactIfViolated": "Teams tune the wrong layer and inconsistent answers continue.",
+      "sourceIds": [
+        "ms-cs-model-selection",
+        "ms-concept-data-agent",
+        "practice"
+      ],
+      "verified": "inferred",
+      "weightMultiplier": 1,
+      "tags": [
+        "copilot-studio",
+        "model-selection",
+        "validity"
+      ]
+    },
+    {
+      "id": "AGT-013",
+      "area": "agent",
+      "title": "The Copilot Studio connection is configured for reliable routing",
+      "requirement": "The data agent must be published with a detailed description, be in the same tenant as the Copilot Studio agent, and be connected with generative orchestration enabled. Descriptions of connected agents must not overlap.",
+      "rationale": "Copilot Studio uses the description to decide when to call the agent. These are the documented set-up conditions.",
+      "severity": "high",
+      "type": "config",
+      "appliesTo": [
+        "copilot-studio",
+        "fabric-data-agent"
+      ],
+      "check": {
+        "method": "manual",
+        "how": "Check published status, tenant, orchestration setting and description. With several agents, read the descriptions side by side.",
+        "operator": "exists",
+        "expected": "published, described, no overlap"
+      },
+      "remediation": "Rewrite each description to say what the agent answers and what it does not. Republish.",
+      "impactIfViolated": "Questions go to the wrong agent or never reach Fabric.",
+      "sourceIds": [
+        "ms-agent-copilot-studio",
+        "ms-cs-add-data-agent"
+      ],
+      "verified": "documented",
+      "weightMultiplier": 1,
+      "tags": [
+        "copilot-studio",
+        "orchestration",
+        "config"
+      ]
+    },
+    {
+      "id": "AGT-014",
+      "area": "agent",
+      "title": "The publishing channel is supported for connected Fabric data agents",
+      "requirement": "The channel users will open must be supported for a Copilot Studio agent with a connected Fabric data agent.",
+      "rationale": "Microsoft says these agents are not currently supported in Microsoft 365 Copilot, and only Teams is formally validated.",
+      "severity": "high",
+      "type": "limit",
+      "appliesTo": [
+        "copilot-studio",
+        "fabric-data-agent"
+      ],
+      "check": {
+        "method": "manual",
+        "how": "List every channel where the agent is published and test one data question in each.",
+        "operator": "exists",
+        "expected": "Teams, or a tested alternative with accepted risk"
+      },
+      "remediation": "Use Teams for the pilot. Record test evidence and an owner for any other channel.",
+      "impactIfViolated": "The agent works in testing and fails where users open it.",
+      "sourceIds": [
+        "ms-agent-copilot-studio"
+      ],
+      "verified": "documented",
+      "weightMultiplier": 1,
+      "tags": [
+        "copilot-studio",
+        "channel"
+      ]
+    },
+    {
+      "id": "AGT-015",
+      "area": "agent",
+      "title": "Definition lookups are not forced through DAX",
+      "requirement": "Agents that mainly return definitions, owners or policy text must query a table suited to text lookup, unless testing shows the semantic model works better.",
+      "rationale": "Generating DAX to fetch a text definition adds steps without using measures. A small, clean glossary table with source instructions and example queries is easier to control.",
+      "severity": "medium",
+      "type": "config",
+      "appliesTo": [
+        "fabric-data-agent"
+      ],
+      "check": {
+        "method": "manual",
+        "how": "For each glossary agent, compare speed and accuracy between the semantic model and the lakehouse table on ten definitions.",
+        "operator": "exists",
+        "expected": "source chosen from test results"
+      },
+      "remediation": "Connect the agent to the glossary table directly and keep metric questions on the semantic model.",
+      "impactIfViolated": "Slow, inconsistent answers to simple lookups.",
+      "sourceIds": [
+        "ms-agent-best-practices",
+        "practice"
+      ],
+      "verified": "inferred",
+      "weightMultiplier": 1,
+      "tags": [
+        "data-agent",
+        "glossary",
+        "architecture"
+      ]
+    },
+    {
+      "id": "AGT-016",
+      "area": "agent",
+      "title": "The XMLA endpoint setting is on where agents use semantic models",
+      "requirement": "The tenant setting that allows XMLA endpoints must be enabled when a data agent uses a Power BI semantic model as a source.",
+      "rationale": "It is a listed prerequisite for semantic model sources.",
+      "severity": "critical",
+      "type": "enablement",
+      "appliesTo": [
+        "fabric-data-agent"
+      ],
+      "check": {
+        "method": "admin-portal",
+        "how": "Run src/precheck.py, or check 'Allow XMLA endpoints and Analyze in Excel with on-premises semantic models' in tenant settings.",
+        "operator": "exists",
+        "expected": "enabled for agent builders and users"
+      },
+      "remediation": "Enable the setting for the groups involved.",
+      "impactIfViolated": "The agent cannot query its semantic model.",
+      "sourceIds": [
+        "ms-concept-data-agent",
+        "ms-tenant-settings-index"
+      ],
+      "verified": "documented",
+      "weightMultiplier": 1,
+      "tags": [
+        "data-agent",
+        "enablement",
+        "precheck"
+      ]
+    },
+    {
+      "id": "INS-006",
+      "area": "instructions",
+      "title": "Each instruction has one home across Copilot Studio, the data agent and Prep for AI",
+      "requirement": "Instructions must be split by layer: conversation flow and agent selection in Copilot Studio; source routing, tone and format in the data agent; metric meaning, terms and default filters in Prep for AI.",
+      "rationale": "The DAX generator uses the semantic model's metadata and Prep for AI only. Text placed higher up never reaches it, and copies in several layers drift apart.",
+      "severity": "high",
+      "type": "config",
+      "appliesTo": [
+        "copilot-studio",
+        "fabric-data-agent"
+      ],
+      "check": {
+        "method": "manual",
+        "how": "Put all three instruction sets side by side. Mark each line with the layer that uses it and flag duplicates and conflicts.",
+        "operator": "exists",
+        "expected": "no duplicated or misplaced instructions"
+      },
+      "remediation": "Move each line to its layer, delete the copies, and re-run the golden set.",
+      "impactIfViolated": "Rules appear to be ignored, and behaviour depends on which layer was edited last.",
+      "sourceIds": [
+        "ms-agent-semantic-model-bp",
+        "practice"
+      ],
+      "verified": "inferred",
+      "weightMultiplier": 1,
+      "tags": [
+        "instructions",
+        "copilot-studio",
+        "core"
+      ],
+      "notes": "The Prep for AI and data agent split is documented. The Copilot Studio allocation is this pack's recommendation."
+    },
+    {
+      "id": "MET-011",
+      "area": "metadata",
+      "title": "The business glossary has one authority and a monitored sync",
+      "requirement": "Where glossary terms are copied from Microsoft Purview into a lakehouse or semantic model, one system must be named as the authority, and the copy's freshness, term count and failures must be monitored.",
+      "rationale": "Each copy of a definition can fall out of date. An agent cannot tell that the version it reads is stale.",
+      "severity": "high",
+      "type": "governance",
+      "appliesTo": [
+        "fabric-data-agent",
+        "purview"
+      ],
+      "check": {
+        "method": "manual",
+        "how": "Compare term counts, last-modified dates and ten sampled definitions between Purview and the copy.",
+        "operator": "exists",
+        "expected": "counts match, sync age within target"
+      },
+      "remediation": "Automate the sync, store the source modified date and status, and leave out draft or expired terms.",
+      "impactIfViolated": "Agents quote retired definitions with confidence.",
+      "sourceIds": [
+        "practice"
+      ],
+      "verified": "inferred",
+      "weightMultiplier": 1,
+      "tags": [
+        "glossary",
+        "purview",
+        "governance"
+      ]
+    },
+    {
+      "id": "SEC-009",
+      "area": "security",
+      "title": "Copilot Studio authentication mode is a deliberate security decision",
+      "requirement": "For each connected data agent, the choice between user authentication and agent author authentication must be recorded, and row-level security tested through the published channel with two users who should see different data.",
+      "rationale": "With user authentication, each user needs access to the data agent and its sources. With author authentication, treat the author's access as the exposure until testing proves otherwise.",
+      "severity": "critical",
+      "type": "security",
+      "appliesTo": [
+        "copilot-studio",
+        "fabric-data-agent"
+      ],
+      "check": {
+        "method": "manual",
+        "how": "Record the authentication option in the connected agent's details. Ask the same question as two users with different permissions.",
+        "operator": "exists",
+        "expected": "mode recorded, two-user test passed"
+      },
+      "remediation": "Use user authentication where row-level security matters, and grant each user the access they need.",
+      "impactIfViolated": "Users may see data that only the agent's author should see.",
+      "sourceIds": [
+        "ms-agent-copilot-studio",
+        "practice"
+      ],
+      "verified": "inferred",
+      "weightMultiplier": 1,
+      "tags": [
+        "security",
+        "copilot-studio",
+        "rls"
+      ],
+      "notes": "The two modes are documented. The exposure under author authentication is a precaution to verify, not a published statement."
+    },
+    {
+      "id": "PRF-009",
+      "area": "performance",
+      "title": "Direct Lake fallback is measured and its behaviour is chosen",
+      "requirement": "For every Direct Lake model behind an agent, record whether it runs on OneLake or on SQL endpoints. For SQL endpoints, measure DirectQuery fallback on the golden questions and set the fallback behaviour deliberately.",
+      "rationale": "Fallback sends the query to the SQL analytics endpoint and may slow it down. SQL views, SQL-based security and memory pressure can cause it. Direct Lake on OneLake does not fall back.",
+      "severity": "high",
+      "type": "performance",
+      "appliesTo": [
+        "copilot-powerbi",
+        "fabric-data-agent"
+      ],
+      "check": {
+        "method": "trace",
+        "how": "Trace the generated DAX and look for DirectQuery events. Record the Direct Lake behaviour property.",
+        "operator": "exists",
+        "expected": "no unplanned fallback on golden questions"
+      },
+      "remediation": "Replace views with tables, move security into the model, or migrate to Direct Lake on OneLake. Consider DirectLakeOnly so problems show up as errors.",
+      "impactIfViolated": "Queries are fast in one test and slow in the next, with no visible reason.",
+      "sourceIds": [
+        "ms-directlake-how",
+        "ms-directlake-storage",
+        "ms-directlake-qp"
+      ],
+      "verified": "documented",
+      "weightMultiplier": 1,
+      "tags": [
+        "performance",
+        "direct-lake",
+        "core"
+      ]
+    },
+    {
+      "id": "PRF-010",
+      "area": "performance",
+      "title": "Response time is measured per layer",
+      "requirement": "End-to-end time must be split into Copilot Studio, Fabric data agent and DAX execution before any tuning starts.",
+      "rationale": "A chat answer includes planning, query generation and wording as well as the query. Model tuning only improves the DAX part.",
+      "severity": "high",
+      "type": "performance",
+      "appliesTo": [
+        "copilot-studio",
+        "fabric-data-agent"
+      ],
+      "check": {
+        "method": "trace",
+        "how": "For ten slow questions record total time in the channel, time when asked directly in the data agent, and the duration of the captured DAX run on its own.",
+        "operator": "exists",
+        "expected": "three timings per question"
+      },
+      "remediation": "Tune the layer that holds most of the time.",
+      "impactIfViolated": "Weeks spent tuning DAX when the delay is somewhere else.",
+      "sourceIds": [
+        "practice"
+      ],
+      "verified": "inferred",
+      "weightMultiplier": 1,
+      "tags": [
+        "performance",
+        "copilot-studio",
+        "measurement",
+        "core"
+      ]
+    },
+    {
+      "id": "PRF-011",
+      "area": "performance",
+      "title": "Delta tables behind Direct Lake models are maintained",
+      "requirement": "Tables behind a Direct Lake model must have a maintenance routine that keeps file counts within the capacity's guardrails and limits cold reloads.",
+      "rationale": "Framing can fail when a table exceeds guardrails, for example too many Parquet files, and queries are slower when columns must be loaded again from cold.",
+      "severity": "medium",
+      "type": "performance",
+      "appliesTo": [
+        "copilot-powerbi",
+        "fabric-data-agent"
+      ],
+      "check": {
+        "method": "api",
+        "how": "Record Parquet file and row group counts per table against the SKU's guardrails. Time the same query cold and warm.",
+        "operator": "exists",
+        "expected": "within guardrails, cold time recorded"
+      },
+      "remediation": "Schedule compaction, avoid full rewrites where possible, and warm key columns after refresh.",
+      "impactIfViolated": "The first questions after each load are slow, or refresh fails.",
+      "sourceIds": [
+        "ms-directlake-how",
+        "ms-directlake-storage"
+      ],
+      "verified": "documented",
+      "weightMultiplier": 1,
+      "tags": [
+        "performance",
+        "direct-lake",
+        "delta"
+      ]
     }
   ],
-  "ruleCount": 138
+  "ruleCount": 164,
+  "prechecks": [
+    {
+      "id": "PRE-001",
+      "kind": "tenant-setting",
+      "surfaces": [
+        "data-agent"
+      ],
+      "need": "required",
+      "title": "Users can use Copilot and other features powered by Azure OpenAI",
+      "match": [
+        "^users can use copilot and other features powered by azure openai"
+      ],
+      "when": "Always, for data agents.",
+      "fix": "Enable it for the pilot group.",
+      "ruleIds": [
+        "TEN-001"
+      ],
+      "sourceIds": [
+        "ms-agent-tenant-settings"
+      ]
+    },
+    {
+      "id": "PRE-002",
+      "kind": "tenant-setting",
+      "surfaces": [
+        "data-agent"
+      ],
+      "need": "recommended",
+      "title": "Capacities can be designated as Fabric Copilot capacities",
+      "match": [
+        "^capacities can be designated as fabric copilot capacities"
+      ],
+      "when": "When you want AI usage billed to a chosen capacity.",
+      "fix": "Enable it, then have a capacity admin designate the capacity.",
+      "ruleIds": [
+        "TEN-006"
+      ],
+      "sourceIds": [
+        "ms-agent-tenant-settings"
+      ]
+    },
+    {
+      "id": "PRE-003",
+      "kind": "tenant-setting",
+      "surfaces": [
+        "data-agent"
+      ],
+      "need": "cross-geo",
+      "title": "Data sent to Azure OpenAI can be processed outside your capacity's geographic region",
+      "match": [
+        "azure openai can be processed outside"
+      ],
+      "when": "When the capacity is outside the US and the EU data boundary.",
+      "fix": "Get compliance approval, then enable it.",
+      "ruleIds": [
+        "TEN-002"
+      ],
+      "sourceIds": [
+        "ms-agent-tenant-settings"
+      ]
+    },
+    {
+      "id": "PRE-004",
+      "kind": "tenant-setting",
+      "surfaces": [
+        "data-agent"
+      ],
+      "need": "cross-geo",
+      "title": "Data sent to Azure OpenAI can be stored outside your capacity's geographic region",
+      "match": [
+        "azure openai can be stored outside"
+      ],
+      "when": "When the capacity is outside the US and the EU data boundary.",
+      "fix": "Get compliance approval, then enable it.",
+      "ruleIds": [
+        "TEN-003"
+      ],
+      "sourceIds": [
+        "ms-agent-tenant-settings"
+      ]
+    },
+    {
+      "id": "PRE-005",
+      "kind": "tenant-setting",
+      "surfaces": [
+        "data-agent"
+      ],
+      "need": "required",
+      "title": "Allow XMLA endpoints and Analyze in Excel with on-premises semantic models",
+      "match": [
+        "^allow xmla endpoints"
+      ],
+      "when": "When an agent uses a Power BI semantic model.",
+      "fix": "Enable it for the groups that build and use the agent.",
+      "ruleIds": [
+        "AGT-016"
+      ],
+      "sourceIds": [
+        "ms-concept-data-agent"
+      ]
+    },
+    {
+      "id": "PRE-006",
+      "kind": "tenant-setting",
+      "surfaces": [
+        "data-agent"
+      ],
+      "need": "if-present",
+      "title": "Users can create and share Data agent item types (preview)",
+      "match": [
+        "data agent item types"
+      ],
+      "when": "Only if the tenant still shows it. Some tenants no longer do.",
+      "fix": "Enable it for the builders.",
+      "ruleIds": [
+        "TEN-001"
+      ],
+      "sourceIds": [
+        "ms-ontology-troubleshooting"
+      ]
+    },
+    {
+      "id": "PRE-007",
+      "kind": "tenant-setting",
+      "surfaces": [
+        "ontology"
+      ],
+      "need": "required",
+      "title": "Users can create Fabric items",
+      "match": [
+        "^users can create fabric items"
+      ],
+      "when": "Always, for ontologies.",
+      "fix": "Enable it for the ontology builders.",
+      "ruleIds": [
+        "IQO-001"
+      ],
+      "sourceIds": [
+        "ms-ontology-tenant-settings"
+      ]
+    },
+    {
+      "id": "PRE-008",
+      "kind": "tenant-setting",
+      "surfaces": [
+        "ontology"
+      ],
+      "need": "required",
+      "title": "Users can create Ontology (preview) items",
+      "match": [
+        "ontology.*item",
+        "ontology \\(preview\\)"
+      ],
+      "when": "Always, for ontologies.",
+      "fix": "Enable it for the ontology builders.",
+      "ruleIds": [
+        "IQO-001"
+      ],
+      "sourceIds": [
+        "ms-ontology-tenant-settings"
+      ]
+    },
+    {
+      "id": "PRE-009",
+      "kind": "tenant-setting",
+      "surfaces": [
+        "ontology"
+      ],
+      "need": "if-present",
+      "title": "Users can create Graph (preview)",
+      "match": [
+        "^users? can create graph"
+      ],
+      "when": "Only if the tenant shows it. Older ontology tutorials require it; the current settings page does not list it.",
+      "fix": "Enable it for the ontology builders.",
+      "ruleIds": [
+        "IQO-001"
+      ],
+      "sourceIds": [
+        "ms-ontology-tenant-settings"
+      ]
+    },
+    {
+      "id": "PRE-101",
+      "kind": "workspace",
+      "surfaces": [
+        "data-agent",
+        "ontology"
+      ],
+      "need": "required",
+      "title": "Workspace is on an active, paid capacity (F2 or higher, or P1 or higher)",
+      "how": "Reads the workspace's capacity, SKU and state. Trial and Premium Per User capacities do not count.",
+      "ruleIds": [
+        "CAP-001"
+      ],
+      "sourceIds": [
+        "ms-concept-data-agent"
+      ]
+    },
+    {
+      "id": "PRE-102",
+      "kind": "workspace",
+      "surfaces": [
+        "data-agent",
+        "ontology"
+      ],
+      "need": "required",
+      "title": "Agent and source workspaces are in the same region",
+      "how": "Compares the region of every workspace you pass in. Include the agent's workspace and each source's workspace.",
+      "ruleIds": [
+        "CAP-002"
+      ],
+      "sourceIds": [
+        "ms-concept-data-agent"
+      ]
+    },
+    {
+      "id": "PRE-103",
+      "kind": "workspace",
+      "surfaces": [
+        "data-agent"
+      ],
+      "need": "required",
+      "title": "A data agent item exists",
+      "how": "Looks for data agent items in the workspaces.",
+      "ruleIds": [
+        "AGT-013"
+      ],
+      "sourceIds": [
+        "ms-concept-data-agent"
+      ]
+    },
+    {
+      "id": "PRE-104",
+      "kind": "workspace",
+      "surfaces": [
+        "ontology"
+      ],
+      "need": "required",
+      "title": "An ontology item exists",
+      "how": "Looks for ontology items in the workspaces.",
+      "ruleIds": [
+        "IQO-001"
+      ],
+      "sourceIds": [
+        "ms-ontology-tenant-settings"
+      ]
+    },
+    {
+      "id": "PRE-201",
+      "kind": "manual",
+      "surfaces": [
+        "data-agent"
+      ],
+      "need": "required",
+      "title": "Capacity-level Copilot settings do not override the tenant setting",
+      "owner": "Fabric capacity admin",
+      "how": "Admin portal > Capacity settings > the agent's capacity > delegated tenant settings.",
+      "ruleIds": [
+        "TEN-007"
+      ],
+      "sourceIds": [
+        "ms-agent-tenant-settings"
+      ]
+    },
+    {
+      "id": "PRE-202",
+      "kind": "manual",
+      "surfaces": [
+        "data-agent"
+      ],
+      "need": "required",
+      "title": "Q&A, or its replacement setting, is on for each semantic model",
+      "owner": "Semantic model owner",
+      "how": "Semantic model > Settings > Q&A. Q&A retires in February 2027; check the replacement after that.",
+      "ruleIds": [
+        "MET-006"
+      ],
+      "sourceIds": [
+        "ms-agent-semantic-model-bp",
+        "ms-qna-retirement"
+      ]
+    },
+    {
+      "id": "PRE-203",
+      "kind": "manual",
+      "surfaces": [
+        "data-agent"
+      ],
+      "need": "required",
+      "title": "Users can read the data agent and every source behind it",
+      "owner": "Workspace admin",
+      "how": "Test as one ordinary user, not as an admin.",
+      "ruleIds": [
+        "SEC-004"
+      ],
+      "sourceIds": [
+        "ms-agent-copilot-studio"
+      ]
+    },
+    {
+      "id": "PRE-204",
+      "kind": "manual",
+      "surfaces": [
+        "copilot-studio"
+      ],
+      "need": "required",
+      "title": "Data agent is published and in the same tenant as Copilot Studio",
+      "owner": "Agent owner",
+      "how": "Open the data agent, confirm it is published, and compare tenant IDs.",
+      "ruleIds": [
+        "AGT-013"
+      ],
+      "sourceIds": [
+        "ms-agent-copilot-studio"
+      ]
+    },
+    {
+      "id": "PRE-205",
+      "kind": "manual",
+      "surfaces": [
+        "copilot-studio"
+      ],
+      "need": "required",
+      "title": "Microsoft 365 Copilot licence and Copilot Studio maker licences are assigned",
+      "owner": "Microsoft 365 admin",
+      "how": "Check licence assignment for each person who builds or manages the agent.",
+      "ruleIds": [
+        "AGT-013"
+      ],
+      "sourceIds": [
+        "ms-agent-copilot-studio"
+      ]
+    },
+    {
+      "id": "PRE-206",
+      "kind": "manual",
+      "surfaces": [
+        "copilot-studio"
+      ],
+      "need": "required",
+      "title": "Users will open the agent in a supported channel",
+      "owner": "Agent owner",
+      "how": "Only Teams is formally validated. Microsoft 365 Copilot is not currently supported for this set-up.",
+      "ruleIds": [
+        "AGT-014"
+      ],
+      "sourceIds": [
+        "ms-agent-copilot-studio"
+      ]
+    },
+    {
+      "id": "PRE-207",
+      "kind": "manual",
+      "surfaces": [
+        "ontology"
+      ],
+      "need": "required",
+      "title": "Builders have Contributor or higher, plus Read and Build on source semantic models",
+      "owner": "Workspace admin",
+      "how": "Check workspace roles and semantic model permissions.",
+      "ruleIds": [
+        "IQO-001"
+      ],
+      "sourceIds": [
+        "ms-ontology-troubleshooting"
+      ]
+    },
+    {
+      "id": "PRE-208",
+      "kind": "manual",
+      "surfaces": [
+        "ontology"
+      ],
+      "need": "required",
+      "title": "Ontology is not being generated in My workspace",
+      "owner": "Ontology owner",
+      "how": "Generation from a semantic model is not supported there.",
+      "ruleIds": [
+        "IQO-003"
+      ],
+      "sourceIds": [
+        "ms-ontology-troubleshooting"
+      ]
+    },
+    {
+      "id": "PRE-209",
+      "kind": "manual",
+      "surfaces": [
+        "ontology",
+        "copilot-studio"
+      ],
+      "need": "required",
+      "title": "Copilot Studio environment allows the Fabric IQ Ontology MCP tools",
+      "owner": "Power Platform admin",
+      "how": "Try adding the Fabric IQ Ontology MCP tool in the target environment.",
+      "ruleIds": [
+        "IQO-013"
+      ],
+      "sourceIds": [
+        "ms-ontology-mcp"
+      ]
+    }
+  ]
 }

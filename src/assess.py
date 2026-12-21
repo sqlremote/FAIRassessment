@@ -16,12 +16,12 @@ import json, argparse, sys, os, datetime, collections
 # ---------------------------------------------------------------- loading
 
 def load_rules(path):
-    cfg = json.load(open(path))
+    cfg = json.load(open(path, encoding="utf-8-sig"))
     try:
         import jsonschema
         sp = os.path.join(os.path.dirname(os.path.abspath(path)), "assessment-rules.schema.json")
         if os.path.exists(sp):
-            jsonschema.validate(cfg, json.load(open(sp)))
+            jsonschema.validate(cfg, json.load(open(sp, encoding="utf-8")))
     except ImportError:
         pass
     return cfg
@@ -31,7 +31,7 @@ def load_evidence(path):
     """Evidence file: {"scope": {...}, "results": {"RULE-ID": {"result": "...", ...}}}"""
     if not path or not os.path.exists(path):
         return {"scope": {}, "results": {}}
-    ev = json.load(open(path))
+    ev = json.load(open(path, encoding="utf-8-sig"))
     ev.setdefault("scope", {})
     ev.setdefault("results", {})
     return ev
@@ -238,6 +238,7 @@ def make_template(cfg, path):
             "capacities": "<capacity names>",
             "semanticModels": "<models in scope>",
             "dataAgents": "<agents in scope>",
+            "ontologies": "<ontologies in scope, or none>",
             "assessor": "<your name>",
         },
         "_legend": {k: v["description"] for k, v in cfg["resultStates"].items()},
@@ -284,7 +285,7 @@ def main():
         json.dump(rep, open(a.out_json, "w"), indent=2)
         print(f"-> {a.out_json}")
     if a.out_md:
-        open(a.out_md, "w").write(to_markdown(rep, cfg))
+        open(a.out_md, "w", encoding="utf-8").write(to_markdown(rep, cfg))
         print(f"-> {a.out_md}")
     if not (a.out_json or a.out_md):
         print(to_markdown(rep, cfg))

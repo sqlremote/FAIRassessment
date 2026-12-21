@@ -1,6 +1,7 @@
 # FAIR — Fabric AI Readiness
 
-A config-driven assessment of Microsoft Fabric and Power BI Copilot estates. It measures four
+A config-driven assessment of Power BI Copilot, Microsoft Fabric data agents, Fabric IQ ontologies
+and the Copilot Studio agents built on them. It measures four
 things that fail independently and have different fixes:
 
 - **Enablement** — are the tenant switches, capacity SKUs, regions and workspace settings in place, and were they set deliberately?
@@ -8,8 +9,8 @@ things that fail independently and have different fixes:
 - **Validity & relevance** — are the answers correct, do they address the question asked, and is the AI-visible schema sufficient without being cluttered?
 - **Performance & cost** — how broadly does a generated query scan, how long does it take, what does it burn in capacity units?
 
-**138 rules across 15 areas.** Every rule cites a source. 122 are `documented` (stated in Microsoft
-documentation, linked); 16 are `inferred` (engineering judgement built on documented behaviour) and
+**164 rules across 16 areas, plus a 22-item enablement pre-check.** Every rule cites a source. 140 are `documented` (stated in Microsoft
+documentation, linked); 24 are `inferred` (engineering judgement built on documented behaviour) and
 say so, so you can tell published requirements from opinion.
 
 ## Why it exists
@@ -35,10 +36,11 @@ input tokens on *every* request.
 
 | Path | What it is |
 |---|---|
-| `AssessmentRules.json` | **The source of truth.** 138 rules, generated from `rules/`. |
+| `AssessmentRules.json` | **The source of truth.** 164 rules and 22 pre-checks, generated from `rules/`. |
 | `assessment-rules.schema.json` | JSON Schema the rule pack validates against |
 | `rules/` | Rule fragments; add your own under `rules/custom/` |
 | `src/assess.py` | Scoring + findings harness (no dependencies beyond stdlib; `jsonschema` optional) |
+| `src/precheck.py` | Read-only enablement pre-check for data agents, ontologies and Copilot Studio (stdlib only) |
 | `src/build_rules.py` | `rules/` → `AssessmentRules.json`, with validation |
 | `src/build_workbook.py` | → `AssessmentRules.xlsx` |
 | `src/build_page.py` | → `readiness-console.html` |
@@ -49,6 +51,53 @@ input tokens on *every* request.
 
 Three instruments — the console, the workbook and the CLI — score the same evidence identically.
 That equivalence is verified in CI, not assumed.
+
+## Keep customer information out of this repository
+
+This repository holds the assessment tool only. Never commit customer names, tenant or workspace
+IDs, tenant settings exports, evidence, findings or completed workbooks.
+
+- Save every assessment file in a folder outside this clone, and pass its full path to the scripts.
+- The workbook here is a blank master. Copy it out of the clone before filling it in.
+- `.gitignore` blocks common output names as a backstop. It cannot catch everything, so read
+  `git status` before each commit.
+- Use invented names in samples, tests, issues and pull requests.
+
+## Start with the pre-check
+
+Confirm the features are switched on before scoring anything. The script sends read-only requests
+to the Fabric API. It never changes a setting.
+
+```bash
+az login
+python3 src/precheck.py --use-az \
+    --workspace <agent-workspace-id> --workspace <source-workspace-id> \
+    --out-md precheck.md
+```
+
+On Windows PowerShell, use `python` instead of `python3` and put the command on one line.
+
+| Situation | What to do |
+|---|---|
+| You are a Fabric administrator | Run it as above |
+| You are not, for example on a customer engagement | Ask their admin for the saved settings, then use `--settings-file` |
+| Only some features are in scope | `--surfaces data-agent,copilot-studio` or `--surfaces ontology` |
+| Capacity is outside the US and the EU data boundary | Add `--cross-geo required` |
+| You already have an evidence file | Add `--evidence evidence.json` to fill in the rules it can settle |
+
+The admin can save the settings with:
+
+```bash
+az rest --method get --url https://api.fabric.microsoft.com/v1/admin/tenantsettings \
+    --resource https://api.fabric.microsoft.com > tenantsettings.json
+```
+
+If that response contains a `continuationToken`, the file holds only the first page. Run the live
+check instead.
+
+**Reading the result.** `PASS (SCOPED)` means the setting is on for some security groups, so confirm
+your users are in them. `UNKNOWN` means it could not be read. `MANUAL` items belong to another admin or cannot be
+read by API. A clean pre-check means the features can be used, not that the answers are good.
 
 ## Quick start
 
@@ -72,6 +121,15 @@ python3 src/assess.py --rules AssessmentRules.json --evidence evidence.json \
 ```
 
 Exit `2` if a blocker rule is unmet, `3` if the score is below the threshold.
+
+### If Fabric IQ is not in scope
+
+Mark every `IQO-` rule `na`, or run the pre-check with `--surfaces data-agent,copilot-studio
+--evidence evidence.json`, which does it for you. Rules left `unknown` score zero.
+
+### Several agents
+
+Results are stored once per rule. Keep a separate evidence file for each agent.
 
 ## Scoring
 
@@ -99,19 +157,30 @@ when something foundational is missing.
 ## Diagnosing broad-scan behaviour
 
 If the symptom is "it scans everything before answering", work these in order. 1–3 diagnose;
-4–9 are the fixes, in rough descending order of effect per unit of effort.
+4–10 are the fixes, in rough descending order of effect per unit of effort.
 
 | # | Rule | Check |
 |---|---|---|
 | 1 | `SCH-001` | Does an AI data schema exist at all? |
 | 2 | `SCH-005` | Is `AgentSchemaReduced` appearing? |
 | 3 | `PRF-003` | Capture the generated DAX and trace actual scan breadth |
-| 4 | `AGT-001` | Do source instructions state default filters, grain, join paths? |
-| 5 | `AGT-005` | Is a default time window enforced on KQL sources? |
-| 6 | `MEA-007` | Are common calculations pre-built? |
-| 7 | `VER-001` | Are recurring questions served by verified answers? |
-| 8 | `MOD-001` | Is the model a star schema? |
-| 9 | `PRF-005` | Measure tokens per question |
+| 4 | `INS-002` | For semantic models, are default filters and terms in Prep for AI? |
+| 5 | `AGT-001` | For lakehouse, warehouse and KQL sources, do source instructions state default filters, grain, join paths? |
+| 6 | `AGT-005` | Is a default time window enforced on KQL sources? |
+| 7 | `MEA-007` | Are common calculations pre-built? |
+| 8 | `VER-001` | Are recurring questions served by verified answers? |
+| 9 | `MOD-001` | Is the model a star schema? |
+| 10 | `PRF-005` | Measure tokens per question |
+
+## Diagnosing Copilot Studio agents on Fabric data agents
+
+| Symptom | Start with |
+|---|---|
+| Slow answers | `PRF-010` to find the slow layer, then `PRF-003` and `PRF-009` |
+| Different answers on different models | `AGT-012`, then `AGT-011` |
+| Instructions seem to be ignored | `INS-006`, then `INS-002` |
+| Definitions are wrong or out of date | `MET-011`, then `AGT-015` |
+| Ontology answers are empty or vague | `IQO-004`, `IQO-005`, `IQO-006`, `IQO-009` |
 
 ## Extending
 
@@ -131,15 +200,16 @@ threshold to your own standard while keeping the pack updatable. See
 
 Stated plainly so nobody mistakes this for complete:
 
-- **No automated collectors.** Each rule's `check.how` describes the procedure; wiring it to the Fabric APIs, Semantic Link Labs and the Capacity Metrics app is work this pack scopes but doesn't do.
-- **The platform moves.** Several cited features are preview, and Q&A is announced for retirement in December 2026 while advanced DAX generation currently depends on it (`MET-007` tracks it). Re-verify `documented` limits quarterly.
+- **Collectors cover enablement only.** `src/precheck.py` reads tenant settings, capacity and items. For everything else, each rule's `check.how` describes the procedure; wiring it to the Fabric APIs, Semantic Link Labs and the Capacity Metrics app is work this pack scopes but doesn't do.
+- **The platform moves.** Several cited features are preview, and Q&A is scheduled to retire in February 2027 while instance value indexing currently depends on it (`MET-007` tracks it). Re-verify `documented` limits quarterly.
+- **Ontology guidance is still moving.** Microsoft's pages disagree on whether a Graph setting is needed and on whether agents can query an ontology bound to a semantic model. `IQO-001`, `IQO-003` and `IQO-004` say what to test.
 - **Two published defaults conflict.** Microsoft's Copilot admin settings page and the Power BI enablement page describe the master Azure OpenAI switch as enabled by default; the data agent tenant settings page lists it as off. `TEN-001` carries a note — read your actual tenant state.
 - **Latency, scan-breadth and token budgets are deliberately unset.** They depend on your capacity, model size and question mix. The rules require you to set and measure against a budget; they don't invent the number.
 
 ## Sources
 
-17 sources, listed with URLs in the `sources` block of `AssessmentRules.json` and on the workbook's
-Sources tab. Primarily Microsoft Learn documentation for Copilot in Power BI and Fabric data agents,
+35 sources, listed with URLs in the `sources` block of `AssessmentRules.json` and on the workbook's
+Sources tab. Primarily Microsoft Learn documentation for Copilot in Power BI, Fabric data agents, Fabric IQ and Copilot Studio,
 plus [chat-with-your-data-solution-accelerator](https://github.com/Azure-Samples/chat-with-your-data-solution-accelerator)
 and [rag-experiment-accelerator](https://github.com/microsoft/rag-experiment-accelerator) for the
 evaluation discipline — the accelerators' RAG architecture differs from Fabric's
