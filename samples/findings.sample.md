@@ -1,14 +1,14 @@
 # Fabric AI Readiness Assessment - findings
 
-*Rule pack 2026.09.1 - assessed 2026-09-10T16:22:28+00:00*
+*Rule pack 2026.12.1 - assessed 2026-12-21T21:30:00+00:00*
 
 **Scope:** tenant: Contoso, capacities: F64-PROD-EUS, semanticModels: Sales Analytics, Finance Core, dataAgents: Sales Insights Agent, assessor: Mary Mary
 
 ## Readiness: Not Ready (level 0)
 
-**Weighted score: 53.2 / 100**
+**Weighted score: 52.7 / 100**
 
-> Maturity is gated at level 0: 2 blocker rule(s) not met. The numeric score of 53.2 is reported for trending only.
+> Maturity is gated at level 0: 2 blocker rule(s) not met. The numeric score of 52.7 is reported for trending only.
 
 | Blocker | Rule | Result |
 |---|---|---|
@@ -19,32 +19,33 @@ Do not expose Copilot or data agents to business users. Blocking enablement or t
 
 ## Summary
 
-- Rules evaluated: **138**
-- Open findings (fail or partial): **74**
-- Not yet assessed: **7**
-- Open by severity: blocker 2, critical 24, high 30, medium 15, low 3
+- Rules evaluated: **164**
+- Open findings (fail or partial): **88**
+- Not yet assessed: **11**
+- Open by severity: blocker 2, critical 27, high 36, medium 20, low 3
 
 ## Area scores
 
 | Area | Score | Weight | Rules | Pass | Partial | Fail | N/A | Unknown |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Performance & query efficiency | 5.5 | 9 | 8 | 1 | 0 | 6 | 0 | 1 |
+| Performance & query efficiency | 15.4 | 9 | 11 | 2 | 1 | 7 | 0 | 1 |
 | Response validity & relevance | 24.6 | 10 | 13 | 4 | 3 | 6 | 0 | 0 |
 | Verified answers | 28.4 | 6 | 7 | 1 | 1 | 5 | 0 | 0 |
 | Measures & DAX | 37.3 | 9 | 12 | 3 | 4 | 5 | 0 | 0 |
-| AI instructions | 37.9 | 6 | 5 | 1 | 2 | 1 | 0 | 1 |
 | AI data schema & scope reduction | 42.5 | 14 | 21 | 6 | 6 | 9 | 0 | 0 |
-| Names, descriptions & linguistics | 48.2 | 11 | 10 | 3 | 2 | 4 | 0 | 1 |
+| AI instructions | 47.1 | 6 | 6 | 2 | 2 | 1 | 0 | 1 |
+| Names, descriptions & linguistics | 48.4 | 11 | 11 | 3 | 3 | 4 | 0 | 1 |
+| Fabric IQ & ontology | 50.0 | 6 | 14 | 4 | 5 | 3 | 0 | 2 |
 | Semantic model structure | 50.9 | 12 | 10 | 4 | 3 | 2 | 0 | 1 |
 | Data types & data quality | 52.3 | 5 | 5 | 2 | 1 | 1 | 0 | 1 |
 | Workspace & item governance | 52.9 | 6 | 7 | 3 | 2 | 0 | 0 | 2 |
+| Fabric data agent configuration | 58.8 | 10 | 16 | 7 | 5 | 3 | 0 | 1 |
 | Operations, ALM & adoption | 60.3 | 6 | 7 | 4 | 1 | 2 | 0 | 0 |
-| Fabric data agent configuration | 68.6 | 10 | 10 | 5 | 3 | 2 | 0 | 0 |
-| Security, RLS & compliance | 89.2 | 8 | 8 | 6 | 1 | 1 | 0 | 0 |
+| Security, RLS & compliance | 77.1 | 8 | 9 | 6 | 1 | 1 | 0 | 1 |
 | Capacity, SKU, region & cost | 92.0 | 10 | 6 | 5 | 1 | 0 | 0 | 0 |
 | Tenant & admin enablement | 100.0 | 10 | 9 | 9 | 0 | 0 | 0 | 0 |
 
-## Remediation plan (81 items, most severe first)
+## Remediation plan (99 items, most severe first)
 
 
 ### Blocker
@@ -99,7 +100,13 @@ Do not expose Copilot or data agents to business users. Blocking enablement or t
 - Fix: Keep a tuning log: configuration version, what changed, accuracy, relevance, latency, tokens per question. Revert changes that do not earn their place.
 - If not fixed: Configuration accretes on intuition; nobody can say which settings are actually helping and none can safely be removed.
 - owner platform-team
-- Source (inferred): [microsoft/rag-experiment-accelerator](https://github.com/microsoft/rag-experiment-accelerator); [chat-with-your-data-solution-accelerator - best practices](https://github.com/Azure-Samples/chat-with-your-data-solution-accelerator/blob/main/docs/best_practices.md)
+- Source (inferred): [microsoft/rag-experiment-accelerator](https://github.com/microsoft/rag-experiment-accelerator); [Azure-Samples/chat-with-your-data-solution-accelerator](https://github.com/Azure-Samples/chat-with-your-data-solution-accelerator); [chat-with-your-data-solution-accelerator - best practices](https://github.com/Azure-Samples/chat-with-your-data-solution-accelerator/blob/main/docs/best_practices.md)
+
+**`AGT-016` The XMLA endpoint setting is on where agents use semantic models** - _fail_
+- Requirement: The tenant setting that allows XMLA endpoints must be enabled when a data agent uses a Power BI semantic model as a source.
+- Fix: Enable the setting for the groups involved.
+- If not fixed: The agent cannot query its semantic model.
+- Source (documented): [Fabric data agent creation](https://learn.microsoft.com/en-us/fabric/data-science/concept-data-agent); [Tenant settings index](https://learn.microsoft.com/fabric/admin/tenant-settings-index)
 
 **`CAP-005` Private Link and closed-network constraints are checked** - _partial_
 - Requirement: Confirm that in-scope capacities do not depend on Private Link or closed-network configurations that are unsupported for Copilot.
@@ -121,6 +128,18 @@ Do not expose Copilot or data agents to business users. Blocking enablement or t
 - If not fixed: Instructions written, paid for in tokens, and ignored by the generator.
 - owner platform-team
 - Source (documented): [Semantic model best practices for data agent](https://learn.microsoft.com/en-us/fabric/data-science/semantic-model-best-practices)
+
+**`IQO-001` Ontology tenant settings are enabled for the people building it** - _partial_
+- Requirement: 'Users can create Fabric items' and 'Users can create Ontology (preview) items' must be enabled for the ontology builders. If a data agent will use the ontology, the data agent tenant settings must be enabled too.
+- Fix: Have a Fabric admin enable both settings, scoped to the pilot group, then allow time for the change to take effect.
+- If not fixed: Ontology items, and any agent grounded on them, cannot be created.
+- Source (documented): [Ontology (preview) required tenant settings](https://learn.microsoft.com/en-us/fabric/iq/ontology/overview-tenant-settings); [Troubleshoot ontology (preview)](https://learn.microsoft.com/en-us/fabric/iq/ontology/resources-troubleshooting); [Tenant settings index](https://learn.microsoft.com/fabric/admin/tenant-settings-index); [Fabric REST API: Tenants - List Tenant Settings](https://learn.microsoft.com/en-us/rest/api/fabric/admin/tenants/list-tenant-settings)
+
+**`IQO-004` Data agents are not pointed at an ontology bound to a semantic model without a test** - _partial_
+- Requirement: Where a data agent uses an ontology as its source, the ontology's data bindings must point to OneLake tables, or the semantic model binding must be proven to work in this tenant.
+- Fix: Rebind to the underlying lakehouse or warehouse tables, or connect the agent straight to the semantic model.
+- If not fixed: The agent fails or gives generic answers, and tuning instructions will not fix it.
+- Source (documented): [Troubleshoot ontology (preview)](https://learn.microsoft.com/en-us/fabric/iq/ontology/resources-troubleshooting); [Generate an ontology (preview) from a semantic model](https://learn.microsoft.com/en-us/fabric/iq/ontology/concepts-generate)
 
 **`MEA-001` Explicit measures exist for every metric users will ask about** - _fail_
 - Requirement: Every business metric within the question scope must be implemented as an explicit DAX measure.
@@ -226,6 +245,12 @@ Do not expose Copilot or data agents to business users. Blocking enablement or t
 - owner platform-team
 - Source (documented): [Fabric data agent creation](https://learn.microsoft.com/en-us/fabric/data-science/concept-data-agent)
 
+**`SEC-009` Copilot Studio authentication mode is a deliberate security decision** - _unknown_
+- Requirement: For each connected data agent, the choice between user authentication and agent author authentication must be recorded, and row-level security tested through the published channel with two users who should see different data.
+- Fix: Use user authentication where row-level security matters, and grant each user the access they need.
+- If not fixed: Users may see data that only the agent's author should see.
+- Source (inferred): [Consume a Fabric data agent in Microsoft Copilot Studio (preview)](https://learn.microsoft.com/en-us/fabric/data-science/data-agent-microsoft-copilot-studio); Established semantic modeling / Copilot tuning practice (not a single Microsoft doc)
+
 **`VER-004` No verified answer references a hidden column** - _fail_
 - Requirement: Verified answers must not reference hidden columns or measures.
 - Fix: Unhide the referenced object or rebuild the verified answer on a visible equivalent.
@@ -264,6 +289,18 @@ Do not expose Copilot or data agents to business users. Blocking enablement or t
 - owner platform-team
 - Source (inferred): [Best practices for configuring your data agent](https://learn.microsoft.com/en-us/fabric/data-science/data-agent-configuration-best-practices); [Semantic model best practices for data agent](https://learn.microsoft.com/en-us/fabric/data-science/semantic-model-best-practices)
 
+**`AGT-012` Model comparisons are run at the correct layer** - _partial_
+- Requirement: When answers differ 'between models', the team must record whether the Copilot Studio model or the Fabric data agent changed, and test each layer separately with the same questions.
+- Fix: Choose a generally available model for production, fix it, and change it only after a golden set run.
+- If not fixed: Teams tune the wrong layer and inconsistent answers continue.
+- Source (inferred): [Select a primary AI model for your agent - Copilot Studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-select-agent-model); [Fabric data agent creation](https://learn.microsoft.com/en-us/fabric/data-science/concept-data-agent); Established semantic modeling / Copilot tuning practice (not a single Microsoft doc)
+
+**`AGT-013` The Copilot Studio connection is configured for reliable routing** - _unknown_
+- Requirement: The data agent must be published with a detailed description, be in the same tenant as the Copilot Studio agent, and be connected with generative orchestration enabled. Descriptions of connected agents must not overlap.
+- Fix: Rewrite each description to say what the agent answers and what it does not. Republish.
+- If not fixed: Questions go to the wrong agent or never reach Fabric.
+- Source (documented): [Consume a Fabric data agent in Microsoft Copilot Studio (preview)](https://learn.microsoft.com/en-us/fabric/data-science/data-agent-microsoft-copilot-studio); [Connect to a Microsoft Fabric data agent (preview) - Copilot Studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-agent-fabric-data-agent)
+
 **`DAT-002` Categorical values are standardized** - _fail_
 - Requirement: Values in AI-visible categorical columns must be standardized - Open, Closed, Pending - without mixed case, trailing whitespace, or synonym variants of the same state.
 - Fix: Normalize in the transformation layer and add a data quality test to keep it normalized.
@@ -290,6 +327,36 @@ Do not expose Copilot or data agents to business users. Blocking enablement or t
 - Fix: Build the mapping from observed user language, not from the data dictionary.
 - If not fixed: Correct questions in the users' own words routed to the wrong table.
 - Source (documented): [Copilot in Power BI tutorial: prepare a semantic model for AI](https://learn.microsoft.com/en-us/power-bi/create-reports/tutorial-copilot-power-bi-prepare-model)
+
+**`IQO-002` Preview status is accepted before anything depends on the ontology** - _fail_
+- Requirement: The decision to use ontology (preview) or the Fabric IQ Ontology MCP server (preview) must be recorded with an owner, a fallback path and an agreed limit on production use.
+- Fix: Record the decision. Keep the semantic model path working as the fallback until general availability.
+- If not fixed: A business process depends on a feature that can change or break without notice.
+- Source (documented): [Fabric IQ Ontology MCP (preview) - Copilot Studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-fabric-iq-ontology)
+
+**`IQO-005` Bound tables are managed Delta tables without column mapping** - _unknown_
+- Requirement: Lakehouse tables bound to the ontology must be managed, not external, and must not have Delta column mapping enabled.
+- Fix: Write a clean managed copy with simple column names and bind to that. Avoid renaming tables after binding.
+- If not fixed: The entity graph does not load or shows no data.
+- Source (documented): [Troubleshoot ontology (preview)](https://learn.microsoft.com/en-us/fabric/iq/ontology/resources-troubleshooting)
+
+**`IQO-008` Ontology refresh is owned, scheduled and sized** - _fail_
+- Requirement: Someone must own refreshing the ontology after source data changes, and the graph refresh schedule must fit the capacity.
+- Fix: Add the refresh to the load process, set a schedule users are told about, and reduce it if capacity is tight.
+- If not fixed: Agents answer from stale data, or refreshes push the capacity over its limit.
+- Source (documented): [Bind data in ontology (preview)](https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-bind-data); [Troubleshoot ontology (preview)](https://learn.microsoft.com/en-us/fabric/iq/ontology/resources-troubleshooting)
+
+**`IQO-010` Aggregation questions over the ontology are tested** - _partial_
+- Requirement: The golden question set must include counts, sums and group-by questions for any data agent that uses an ontology source.
+- Fix: Add the documented instruction 'Support group by in GQL' to the agent and re-test. Send totals to the semantic model if they still differ.
+- If not fixed: Confident but wrong totals.
+- Source (documented): [Troubleshoot ontology (preview)](https://learn.microsoft.com/en-us/fabric/iq/ontology/resources-troubleshooting)
+
+**`IQO-011` Certified measures stay in the semantic model** - _unknown_
+- Requirement: Business calculations must have one home. Questions that depend on DAX measures or calculated columns must go to the semantic model, not be rebuilt in the ontology.
+- Fix: Use the ontology for meaning and relationships, and the semantic model for metrics. State that split in the agent instructions.
+- If not fixed: Two answers to the same metric question.
+- Source (inferred): [Generate an ontology (preview) from a semantic model](https://learn.microsoft.com/en-us/fabric/iq/ontology/concepts-generate); [From semantic models to enterprise ontology (training unit)](https://learn.microsoft.com/en-gb/training/modules/fabric-prepare-semantic-layer/5-enterprise-ontology)
 
 **`MEA-003` Default summarization is set correctly on numeric columns** - _partial_
 - Requirement: Every AI-visible numeric column must have a deliberate default summarization - Sum, Average or None - rather than the inherited default.
@@ -324,6 +391,12 @@ Do not expose Copilot or data agents to business users. Blocking enablement or t
 - If not fixed: Users phrase questions in their own vocabulary and Copilot fails to map it.
 - owner platform-team
 - Source (documented): [Use Copilot with semantic models in Power BI](https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-semantic-models); [Copilot in Power BI tutorial: prepare a semantic model for AI](https://learn.microsoft.com/en-us/power-bi/create-reports/tutorial-copilot-power-bi-prepare-model)
+
+**`MET-011` The business glossary has one authority and a monitored sync** - _partial_
+- Requirement: Where glossary terms are copied from Microsoft Purview into a lakehouse or semantic model, one system must be named as the authority, and the copy's freshness, term count and failures must be monitored.
+- Fix: Automate the sync, store the source modified date and status, and leave out draft or expired terms.
+- If not fixed: Agents quote retired definitions with confidence.
+- Source (inferred): Established semantic modeling / Copilot tuning practice (not a single Microsoft doc)
 
 **`MOD-003` Ambiguous relationship paths are eliminated** - _partial_
 - Requirement: The model must not contain ambiguous relationship paths between AI-visible tables.
@@ -387,6 +460,12 @@ Do not expose Copilot or data agents to business users. Blocking enablement or t
 - owner platform-team
 - Source (documented): [Overview of Copilot in Fabric](https://learn.microsoft.com/en-us/fabric/fundamentals/copilot-fabric-overview); [Data agent consumption](https://learn.microsoft.com/en-us/fabric/fundamentals/data-agent-consumption)
 
+**`PRF-010` Response time is measured per layer** - _partial_
+- Requirement: End-to-end time must be split into Copilot Studio, Fabric data agent and DAX execution before any tuning starts.
+- Fix: Tune the layer that holds most of the time.
+- If not fixed: Weeks spent tuning DAX when the delay is somewhere else.
+- Source (inferred): Established semantic modeling / Copilot tuning practice (not a single Microsoft doc)
+
 **`SCH-006` Surrogate keys and relationship identifiers are removed from the AI schema** - _fail_
 - Requirement: Unique identifier columns used only to define relationships must be deselected from the AI data schema.
 - Fix: Deselect them in Simplify the data schema. Relationships still work; the generator just stops seeing the keys.
@@ -427,7 +506,7 @@ Do not expose Copilot or data agents to business users. Blocking enablement or t
 - Fix: Relevance failures point at instructions and terminology mapping; correctness failures point at the model and measures. Route each to the right fix.
 - If not fixed: Tuning effort aimed at the wrong layer.
 - owner platform-team
-- Source (inferred): [microsoft/rag-experiment-accelerator](https://github.com/microsoft/rag-experiment-accelerator); [chat-with-your-data-solution-accelerator - best practices](https://github.com/Azure-Samples/chat-with-your-data-solution-accelerator/blob/main/docs/best_practices.md)
+- Source (inferred): [microsoft/rag-experiment-accelerator](https://github.com/microsoft/rag-experiment-accelerator); [Azure-Samples/chat-with-your-data-solution-accelerator](https://github.com/Azure-Samples/chat-with-your-data-solution-accelerator); [chat-with-your-data-solution-accelerator - best practices](https://github.com/Azure-Samples/chat-with-your-data-solution-accelerator/blob/main/docs/best_practices.md)
 
 **`VAL-006` Non-determinism is measured by repeat testing** - _fail_
 - Requirement: A subset of golden questions must be asked repeatedly to measure answer variance across runs.
@@ -493,11 +572,35 @@ Do not expose Copilot or data agents to business users. Blocking enablement or t
 - owner platform-team
 - Source (documented): [Best practices for configuring your data agent](https://learn.microsoft.com/en-us/fabric/data-science/data-agent-configuration-best-practices)
 
+**`AGT-015` Definition lookups are not forced through DAX** - _partial_
+- Requirement: Agents that mainly return definitions, owners or policy text must query a table suited to text lookup, unless testing shows the semantic model works better.
+- Fix: Connect the agent to the glossary table directly and keep metric questions on the semantic model.
+- If not fixed: Slow, inconsistent answers to simple lookups.
+- Source (inferred): [Best practices for configuring your data agent](https://learn.microsoft.com/en-us/fabric/data-science/data-agent-configuration-best-practices); Established semantic modeling / Copilot tuning practice (not a single Microsoft doc)
+
 **`DAT-003` Format strings are set on AI-visible measures and columns** - _unknown_
 - Requirement: Measures and columns must carry appropriate format strings, since format string is part of the grounding data.
 - Fix: Set currency, percentage and precision formats explicitly.
 - If not fixed: Percentages presented as raw decimals and currency without denomination.
 - Source (documented): [Use Copilot with semantic models in Power BI](https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-semantic-models)
+
+**`IQO-007` Decimal properties are modelled as Double** - _partial_
+- Requirement: Numeric properties that queries need must use Double rather than Decimal.
+- Fix: Recreate the property as Double and bind it again. Keep exact currency totals in the semantic model.
+- If not fixed: Amounts come back empty, which looks like missing data.
+- Source (documented): [Troubleshoot ontology (preview)](https://learn.microsoft.com/en-us/fabric/iq/ontology/resources-troubleshooting)
+
+**`IQO-013` Copilot Studio prerequisites for ontology MCP are in place** - _partial_
+- Requirement: Before building, confirm a paid F2 or P1 capacity, the ontology item enabled in the tenant, a Copilot Studio environment that allows the Fabric IQ Ontology MCP tools, and the required Microsoft 365 Copilot licence.
+- Fix: Assign each gap to the admin who owns that service.
+- If not fixed: The tool is missing or cannot connect in Copilot Studio.
+- Source (documented): [Fabric IQ Ontology MCP (preview) - Copilot Studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-fabric-iq-ontology)
+
+**`IQO-014` The ontology solves a problem the semantic model does not** - _fail_
+- Requirement: There must be a written reason for adding an ontology, such as relationships that span domains, several source types, or shared meaning for multiple agents.
+- Fix: If there is no such question, fix Prep for AI first and revisit the ontology later.
+- If not fixed: More moving parts, with no better answers.
+- Source (inferred): Established semantic modeling / Copilot tuning practice (not a single Microsoft doc)
 
 **`MEA-008` Business KPIs are defined in the model** - _fail_
 - Requirement: Business-relevant KPIs such as ROI, CAC and LTV should be defined as measures where they are part of the question scope.
@@ -520,12 +623,12 @@ Do not expose Copilot or data agents to business users. Blocking enablement or t
 - owner platform-team
 - Source (documented): [Use Copilot with semantic models in Power BI](https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-semantic-models)
 
-**`MET-007` Q&A retirement in December 2026 is tracked as a dependency** - _partial_
-- Requirement: The roadmap must record that Q&A retires in December 2026 and that a replacement setting will carry instance value indexing forward, with an owner assigned to track the transition.
+**`MET-007` Q&A retirement in February 2027 is tracked as a dependency** - _partial_
+- Requirement: The roadmap must record that Q&A retires in February 2027 and that a replacement setting will carry instance value indexing forward, with an owner assigned to track the transition.
 - Fix: Add it to the platform dependency register and re-check the replacement setting each quarter.
 - If not fixed: A dated platform change lands unmanaged on a production AI surface.
 - owner platform-team
-- Source (documented): [Semantic model best practices for data agent](https://learn.microsoft.com/en-us/fabric/data-science/semantic-model-best-practices)
+- Source (documented): [Semantic model best practices for data agent](https://learn.microsoft.com/en-us/fabric/data-science/semantic-model-best-practices); [Q&A for Power BI business users (retirement notice)](https://learn.microsoft.com/en-us/power-bi/power-bi-q-and-a)
 
 **`MET-008` Report visuals carry descriptive titles** - _fail_
 - Requirement: Visuals on reports within the AI surface must have descriptive titles rather than default or decorative ones.
@@ -547,6 +650,12 @@ Do not expose Copilot or data agents to business users. Blocking enablement or t
 - If not fixed: Users with no framework for judging or challenging AI output.
 - owner platform-team
 - Source (documented): [Copilot in Power BI tutorial: prepare a semantic model for AI](https://learn.microsoft.com/en-us/power-bi/create-reports/tutorial-copilot-power-bi-prepare-model); [chat-with-your-data-solution-accelerator - best practices](https://github.com/Azure-Samples/chat-with-your-data-solution-accelerator/blob/main/docs/best_practices.md)
+
+**`PRF-011` Delta tables behind Direct Lake models are maintained** - _fail_
+- Requirement: Tables behind a Direct Lake model must have a maintenance routine that keeps file counts within the capacity's guardrails and limits cold reloads.
+- Fix: Schedule compaction, avoid full rewrites where possible, and warm key columns after refresh.
+- If not fixed: The first questions after each load are slow, or refresh fails.
+- Source (documented): [How Direct Lake mode works](https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-how-it-works); [Understand storage for Direct Lake semantic models](https://learn.microsoft.com/en-gb/fabric/fundamentals/direct-lake-understand-storage)
 
 **`SCH-015` Instance-value reindexing cadence is understood and accounted for** - _fail_
 - Requirement: The team must document the reindexing behaviour that applies to each model type and set user expectations accordingly.
@@ -600,12 +709,12 @@ Do not expose Copilot or data agents to business users. Blocking enablement or t
 
 ### Low
 
-**`AGT-008` The underlying LLM cannot be changed - accept and design around it** - _partial_
-- Requirement: Design decisions must not assume the ability to substitute the model behind a Fabric data agent.
-- Fix: Direct tuning effort at the grounding configuration instead.
-- If not fixed: Effort spent on an option that does not exist.
+**`AGT-008` The Fabric data agent's LLM is Microsoft-managed - design and test around it** - _partial_
+- Requirement: Design decisions must not assume the ability to choose the model behind a Fabric data agent, and must assume Microsoft will change that model.
+- Fix: Direct tuning effort at the grounding configuration and keep a golden set ready to re-run.
+- If not fixed: Effort spent on an option that does not exist, or behaviour changes that nobody detects.
 - owner platform-team
-- Source (documented): [Fabric data agent creation](https://learn.microsoft.com/en-us/fabric/data-science/concept-data-agent)
+- Source (documented): [Fabric data agent creation](https://learn.microsoft.com/en-us/fabric/data-science/concept-data-agent); [Advanced NL2SQL and advanced DAX generation in Fabric data agents (generally available)](https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/advanced-nl2sql-and-advanced-dax-generation-in-fabric-data-agents-generally-avai/5374654)
 
 **`MEA-011` Newer DAX functions are used cautiously in AI-facing models** - _partial_
 - Requirement: Where a model relies on recently introduced DAX functions or syntax, the team must test AI behaviour against those measures specifically.

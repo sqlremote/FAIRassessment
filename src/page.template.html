@@ -372,6 +372,21 @@ td.hard{white-space:nowrap}
     </div>
   </section>
 
+  <!-- PRE-CHECK -->
+  <section id="p-pre" role="tabpanel" hidden>
+    <div class="panel" style="margin-top:4px">
+      <div class="panel-h" style="display:block; padding:14px">
+        <h2 style="font-size:16px">Is everything switched on?</h2>
+        <p style="font-size:13px; color:var(--ink-2); margin-top:6px; max-width:76ch;
+          font-family:'IBM Plex Serif',Georgia,serif; line-height:1.6">
+          Confirm these before scoring anything. <span class="mono">python3 src/precheck.py --use-az</span>
+          reads the tenant settings for you and changes nothing. This list is the reference for
+          working through them by hand; record results against the linked rules.</p>
+      </div>
+      <div class="tblwrap"><table id="pretbl"></table></div>
+    </div>
+  </section>
+
   <!-- TRIAGE -->
   <section id="p-triage" role="tabpanel" hidden>
     <div class="panel" style="margin-top:4px">
@@ -380,7 +395,7 @@ td.hard{white-space:nowrap}
         <p style="font-size:13px; color:var(--ink-2); margin-top:6px; max-width:76ch;
           font-family:'IBM Plex Serif',Georgia,serif; line-height:1.6">
           When the presenting symptom is that Copilot or an agent scans everything before it answers,
-          work these nine rules in order. Steps 1&ndash;3 diagnose; steps 4&ndash;9 are the fixes, in
+          work these ten rules in order. Steps 1&ndash;3 diagnose; steps 4&ndash;10 are the fixes, in
           rough descending order of effect per unit of effort. Marking a result here updates the
           same assessment.</p>
       </div>
@@ -438,7 +453,7 @@ let db = null, saveT = null, lastPushed = "";
 function demoSeed(){
   const prof = {tenant:.85,capacity:.75,workspace:.55,schema:.3,model:.55,metadata:.35,
     measures:.5,datatype:.6,security:.65,verified:.2,instructions:.35,agent:.4,
-    performance:.25,validity:.15,operations:.35};
+    performance:.25,validity:.15,operations:.35,ontology:.3};
   let s = 20250910, rnd = () => (s = (s*1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
   const out = {};
   for (const r of RULES){
@@ -732,6 +747,17 @@ function renderStatic(){
       <td class="hard"><span class="pill${r.limit.hard ? " h" : ""}">${r.limit.hard ? "hard" : "soft"}</span></td>
       <td>${esc(r.limit.description || r.title)}</td>
       <td>${esc(AREA_T[r.area])}</td></tr>`).join("") + "</tbody>";
+  const KIND = {"tenant-setting":"Tenant setting", workspace:"Workspace", manual:"Manual"};
+  document.getElementById("pretbl").innerHTML =
+    `<thead><tr><th>Check</th><th>What to confirm</th><th>Needed for</th><th>Need</th>
+      <th>How or when</th><th>Rules</th></tr></thead><tbody>` +
+    PACK.prechecks.map(p => `<tr><td class="mono" style="white-space:nowrap">${esc(p.id)}</td>
+      <td>${esc(p.title)}<br><span style="color:var(--muted)">${KIND[p.kind]}</span></td>
+      <td>${p.surfaces.map(esc).join(", ")}</td><td>${esc(p.need)}</td>
+      <td>${esc(p.when || (p.owner ? p.owner + ": " : "") + p.how)}</td>
+      <td class="mono">${p.ruleIds.map(i => `<a href="#" data-goto="${i}"
+        style="color:var(--accent-ink);text-decoration:none">${i}</a>`).join(" ")}</td></tr>`)
+      .join("") + "</tbody>";
   document.getElementById("srctbl").innerHTML =
     `<thead><tr><th>Source</th><th>Rules</th><th>Note</th></tr></thead><tbody>` +
     Object.entries(SRC).map(([id,s]) => {
@@ -828,6 +854,7 @@ function boot(){
   document.getElementById("arean").textContent = PACK.areas.length;
 
   document.getElementById("tabs").innerHTML = [
+    ["pre","Pre-check", PACK.prechecks.length],
     ["assess","Assess", RULES.length],
     ["triage","Broad-scan triage", PACK.triage.length],
     ["limits","Limits", RULES.filter(r => r.limit).length],

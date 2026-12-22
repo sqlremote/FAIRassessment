@@ -5,15 +5,15 @@ import json, glob, os, sys, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def build():
-    meta = json.load(open(os.path.join(ROOT, "rules", "_meta.json")))
-    srcs = json.load(open(os.path.join(ROOT, "rules", "_sources.json")))
+    meta = json.load(open(os.path.join(ROOT, "rules", "_meta.json"), encoding="utf-8"))
+    srcs = json.load(open(os.path.join(ROOT, "rules", "_sources.json"), encoding="utf-8"))
 
     rules = []
     for f in sorted(glob.glob(os.path.join(ROOT, "rules", "[0-9]*.json"))):
-        rules.extend(json.load(open(f))["rules"])
+        rules.extend(json.load(open(f, encoding="utf-8"))["rules"])
     # user extension point
     for f in sorted(glob.glob(os.path.join(ROOT, "rules", "custom", "*.json"))):
-        rules.extend(json.load(open(f))["rules"])
+        rules.extend(json.load(open(f, encoding="utf-8"))["rules"])
 
     # dedupe by id: later (custom) wins
     byid = collections.OrderedDict()
@@ -26,6 +26,8 @@ def build():
     out["areas"] = build_areas(rules, meta)
     out["rules"] = rules
     out["ruleCount"] = len(rules)
+    out["prechecks"] = json.load(open(os.path.join(ROOT, "rules", "_prechecks.json"),
+                                      encoding="utf-8"))["prechecks"]
     return out
 
 AREA_TITLES = {
@@ -44,6 +46,7 @@ AREA_TITLES = {
  "performance":"Performance & query efficiency",
  "validity":"Response validity & relevance",
  "operations":"Operations, ALM & adoption",
+ "ontology":"Fabric IQ & ontology",
 }
 
 def build_areas(rules, meta):
@@ -76,6 +79,14 @@ def validate(cfg):
         for s in r.get("sourceIds", []):
             if s not in valid_src:
                 errs.append(f"{rid}: unknown sourceId {s!r}")
+    seen = set()
+    for p in cfg["prechecks"]:
+        if p["id"] in seen: errs.append(f"{p['id']}: duplicate precheck id")
+        seen.add(p["id"])
+        for x in p["ruleIds"]:
+            if x not in ids: errs.append(f"{p['id']}: unknown ruleId {x!r}")
+        for x in p["sourceIds"]:
+            if x not in valid_src: errs.append(f"{p['id']}: unknown sourceId {x!r}")
     for a in cfg["areas"]:
         if a["ruleCount"] == 0:
             errs.append(f"area {a['id']}: no rules")
@@ -89,7 +100,8 @@ if __name__ == "__main__":
         for e in errs: print("  -", e, file=sys.stderr)
         sys.exit(1)
     p = os.path.join(ROOT, "AssessmentRules.json")
-    json.dump(cfg, open(p, "w"), indent=2)
+    with open(p, "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(cfg, fh, indent=2)
     print(f"OK  {cfg['ruleCount']} rules -> {p}")
     c = collections.Counter(r["area"] for r in cfg["rules"])
     s = collections.Counter(r["severity"] for r in cfg["rules"])

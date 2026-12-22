@@ -72,6 +72,20 @@ jobs:
             --evidence samples/evidence.sample.json \
             --out-json /tmp/findings.json --out-md /tmp/findings.md
 
+      - name: Pre-check tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Evidence samples cover every rule
+        run: |
+          python3 - <<'PY'
+          import json
+          ids = {r['id'] for r in json.load(open('AssessmentRules.json'))['rules']}
+          for f in ('template', 'sample'):
+              got = set(json.load(open(f'samples/evidence.{f}.json'))['results'])
+              assert got == ids, f"evidence.{f}.json out of date: {sorted(got ^ ids)}"
+          print(f"OK  both samples cover {len(ids)} rules")
+          PY
+
       - name: Blocker gate fires as designed
         run: |
           set +e
@@ -121,7 +135,7 @@ jobs:
           import json
           n = json.load(open('AssessmentRules.json'))['ruleCount']
           rows = sum(ws.max_row - 2 for ws in wb.worksheets
-                     if ws.title not in ('Readme','Scoring','Sources','Limits','All rules'))
+                     if ws.title not in ('Readme','Pre-check','Scoring','Sources','Limits','All rules'))
           assert rows == n, f"workbook holds {rows} rule rows, pack has {n}"
           print(f"OK  workbook rebuilt with {rows} rule rows across {len(wb.sheetnames)} sheets")
           PY

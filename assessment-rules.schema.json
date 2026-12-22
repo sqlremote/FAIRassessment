@@ -48,6 +48,18 @@
       "items":{"type":"object","required":["id","title","weight","ruleCount"]}
     },
     "ruleCount": {"type":"integer"},
+    "prechecks": {
+      "type":"array",
+      "items":{
+        "type":"object",
+        "required":["id","kind","surfaces","need","title","ruleIds","sourceIds"],
+        "properties":{
+          "id":{"type":"string","pattern":"^PRE-[0-9]{3}$"},
+          "kind":{"enum":["tenant-setting","workspace","manual"]},
+          "need":{"enum":["required","recommended","cross-geo","if-present"]}
+        }
+      }
+    },
     "rules": {"type":"array","items":{"$ref":"#/$defs/rule"}}
   },
   "$defs": {

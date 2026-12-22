@@ -1,0 +1,65 @@
+{
+  "value": [
+    {
+      "settingName": "SampleSetting1",
+      "title": "Users can use Copilot and other features powered by Azure OpenAI",
+      "enabled": true,
+      "canSpecifySecurityGroups": true,
+      "tenantSettingGroup": "Sample"
+    },
+    {
+      "settingName": "SampleSetting2",
+      "title": "Capacities can be designated as Fabric Copilot capacities",
+      "enabled": true,
+      "canSpecifySecurityGroups": true,
+      "tenantSettingGroup": "Sample"
+    },
+    {
+      "settingName": "SampleSetting3",
+      "title": "Data sent to Azure OpenAI can be processed outside your capacity's geographic region, compliance boundary, or national cloud instance",
+      "enabled": false,
+      "canSpecifySecurityGroups": true,
+      "tenantSettingGroup": "Sample"
+    },
+    {
+      "settingName": "SampleSetting4",
+      "title": "Data sent to Azure OpenAI can be stored outside your capacity's geographic region, compliance boundary, or national cloud instance",
+      "enabled": false,
+      "canSpecifySecurityGroups": true,
+      "tenantSettingGroup": "Sample"
+    },
+    {
+      "settingName": "SampleSetting5",
+      "title": "Allow XMLA endpoints and Analyze in Excel with on-premises semantic models",
+      "enabled": true,
+      "canSpecifySecurityGroups": true,
+      "tenantSettingGroup": "Sample"
+    },
+    {
+      "settingName": "SampleSetting6",
+      "title": "Users can create Fabric items",
+      "enabled": true,
+      "canSpecifySecurityGroups": true,
+      "tenantSettingGroup": "Sample",
+      "enabledSecurityGroups": [
+        {
+          "graphId": "00000000-0000-0000-0000-000000000000",
+          "name": "Sample pilot group"
+        }
+      ]
+    },
+    {
+      "settingName": "SampleSetting7",
+      "title": "Users can create Ontology (preview) items",
+      "enabled": true,
+      "canSpecifySecurityGroups": true,
+      "tenantSettingGroup": "Sample",
+      "enabledSecurityGroups": [
+        {
+          "graphId": "00000000-0000-0000-0000-000000000000",
+          "name": "Sample pilot group"
+        }
+      ]
+    }
+  ]
+}

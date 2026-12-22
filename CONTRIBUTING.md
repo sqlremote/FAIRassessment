@@ -14,6 +14,11 @@ python3 src/build_page.py        # regenerate the console
 Commit the regenerated `AssessmentRules.json`, `AssessmentRules.xlsx` and
 `readiness-console.html` alongside the fragment change. CI fails if they are out of sync.
 
+## No customer information
+
+Rules, samples, tests, commit messages and pull requests must not name or describe a real customer.
+See the README.
+
 ## Adding a rule
 
 Put new rules in `rules/custom/*.json` with your own id prefix (`ORG-001`), or extend a
@@ -71,6 +76,12 @@ title, URL and retrieval date. A rule with no source will not build.
 **`limit`** is only for actual platform limits. Set `hard: true` when the platform enforces it
 and `false` for published guidance. Every `hard` limit must be `documented`.
 
+## Adding a pre-check
+
+Add it to `rules/_prechecks.json`. Match tenant settings on their portal title, because titles are
+what Microsoft documents. Use `if-present` for settings that only some tenants show. After adding a
+rule, add it to both evidence samples too: CI checks that they cover every rule.
+
 ## Adding an area
 
 Add it to `areaWeights` in `rules/_meta.json` and to `AREA_TITLES` in `src/build_rules.py`.
@@ -82,6 +93,7 @@ raise it in a PR description rather than slipping it in.
 ```bash
 python3 src/build_rules.py
 python3 src/assess.py --rules AssessmentRules.json --validate
+python3 -m unittest discover -s tests
 python3 src/assess.py --rules AssessmentRules.json --evidence samples/evidence.sample.json --out-md /dev/null
 ```
 

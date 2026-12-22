@@ -1,11 +1,11 @@
 {
   "$schema": "./assessment-rules.schema.json",
-  "specVersion": "1.0.0",
+  "specVersion": "1.1.0",
   "packId": "fabric-ai-readiness",
   "packName": "Fabric AI Readiness Assessment",
-  "packVersion": "2026.09.1",
-  "updated": "2026-09-10",
-  "description": "Config-driven rule pack measuring enablement, usage, response validity/relevance and performance posture for Power BI Copilot and Microsoft Fabric data agents. Designed so that AI query generation is narrowly scoped and grounded rather than broad-scanning an unconstrained schema.",
+  "packVersion": "2026.12.1",
+  "updated": "2026-12-21",
+  "description": "Config-driven rule pack measuring enablement, usage, response validity/relevance and performance posture for Power BI Copilot, Microsoft Fabric data agents, Fabric IQ ontologies and the Copilot Studio agents built on them. Designed so that AI query generation is narrowly scoped and grounded rather than broad-scanning an unconstrained schema.",
   "maintainer": "marydev@microsoft.com",
   "extensionPoints": {
     "customRuleFiles": ["rules/custom/*.json"],
@@ -29,7 +29,7 @@
     "tenant": 10, "capacity": 10, "workspace": 6, "schema": 14, "model": 12,
     "metadata": 11, "measures": 9, "datatype": 5, "security": 8,
     "verified": 6, "instructions": 6, "agent": 10, "performance": 9,
-    "validity": 10, "operations": 6
+    "validity": 10, "operations": 6, "ontology": 6
   },
   "maturityLevels": [
     { "level": 0, "name": "Not Ready",    "min": 0,  "max": 39.99, "meaning": "Do not expose Copilot or data agents to business users. Blocking enablement or trust gaps present." },

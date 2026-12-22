@@ -87,6 +87,100 @@
       "url": "https://github.com/microsoft/rag-experiment-accelerator",
       "retrieved": "2026-09-10",
       "note": "Source of the answer-relevance / context-precision / context-recall / MAP@k evaluation vocabulary and the sweep-and-measure tuning method adapted here."
+    },
+    "ms-agent-runtime": {
+      "title": "Fabric data agent runtime",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-science/data-agent-runtime",
+      "retrieved": "2026-12-21"
+    },
+    "ms-agent-dax-ga": {
+      "title": "Advanced NL2SQL and advanced DAX generation in Fabric data agents (generally available)",
+      "url": "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/advanced-nl2sql-and-advanced-dax-generation-in-fabric-data-agents-generally-avai/5374654",
+      "retrieved": "2026-12-21",
+      "note": "The post gives conflicting rollout dates (2 and 14 November 2026). Check the runtime behaviour you actually have."
+    },
+    "ms-agent-copilot-studio": {
+      "title": "Consume a Fabric data agent in Microsoft Copilot Studio (preview)",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-science/data-agent-microsoft-copilot-studio",
+      "retrieved": "2026-12-21"
+    },
+    "ms-cs-add-data-agent": {
+      "title": "Connect to a Microsoft Fabric data agent (preview) - Copilot Studio",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-agent-fabric-data-agent",
+      "retrieved": "2026-12-21"
+    },
+    "ms-cs-model-selection": {
+      "title": "Select a primary AI model for your agent - Copilot Studio",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-select-agent-model",
+      "retrieved": "2026-12-21"
+    },
+    "ms-ontology-tenant-settings": {
+      "title": "Ontology (preview) required tenant settings",
+      "url": "https://learn.microsoft.com/en-us/fabric/iq/ontology/overview-tenant-settings",
+      "retrieved": "2026-12-21",
+      "note": "Older ontology tutorials also list a Graph setting and a data agent item type setting that the current page does not name."
+    },
+    "ms-ontology-troubleshooting": {
+      "title": "Troubleshoot ontology (preview)",
+      "url": "https://learn.microsoft.com/en-us/fabric/iq/ontology/resources-troubleshooting",
+      "retrieved": "2026-12-21"
+    },
+    "ms-ontology-generate": {
+      "title": "Generate an ontology (preview) from a semantic model",
+      "url": "https://learn.microsoft.com/en-us/fabric/iq/ontology/concepts-generate",
+      "retrieved": "2026-12-21"
+    },
+    "ms-ontology-bind": {
+      "title": "Bind data in ontology (preview)",
+      "url": "https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-bind-data",
+      "retrieved": "2026-12-21"
+    },
+    "ms-ontology-mcp": {
+      "title": "Fabric IQ Ontology MCP (preview) - Copilot Studio",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-fabric-iq-ontology",
+      "retrieved": "2026-12-21"
+    },
+    "ms-ontology-training": {
+      "title": "From semantic models to enterprise ontology (training unit)",
+      "url": "https://learn.microsoft.com/en-gb/training/modules/fabric-prepare-semantic-layer/5-enterprise-ontology",
+      "retrieved": "2026-12-21"
+    },
+    "ms-tenant-settings-index": {
+      "title": "Tenant settings index",
+      "url": "https://learn.microsoft.com/fabric/admin/tenant-settings-index",
+      "retrieved": "2026-12-21"
+    },
+    "ms-api-tenant-settings": {
+      "title": "Fabric REST API: Tenants - List Tenant Settings",
+      "url": "https://learn.microsoft.com/en-us/rest/api/fabric/admin/tenants/list-tenant-settings",
+      "retrieved": "2026-12-21",
+      "note": "Read-only call used by src/precheck.py."
+    },
+    "ms-qna-retirement": {
+      "title": "Q&A for Power BI business users (retirement notice)",
+      "url": "https://learn.microsoft.com/en-us/power-bi/power-bi-q-and-a",
+      "retrieved": "2026-12-21"
+    },
+    "ms-standalone-copilot-retirement": {
+      "title": "MC1546429 - Power BI retiring standalone Copilot experiences (preview)",
+      "url": "https://mc.merill.net/message/MC1546429",
+      "retrieved": "2026-12-21",
+      "note": "Public mirror of a Microsoft 365 message center post. Confirm in your own message center."
+    },
+    "ms-directlake-how": {
+      "title": "How Direct Lake mode works",
+      "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-how-it-works",
+      "retrieved": "2026-12-21"
+    },
+    "ms-directlake-storage": {
+      "title": "Understand storage for Direct Lake semantic models",
+      "url": "https://learn.microsoft.com/en-gb/fabric/fundamentals/direct-lake-understand-storage",
+      "retrieved": "2026-12-21"
+    },
+    "ms-directlake-qp": {
+      "title": "Analyze query processing for Direct Lake semantic models",
+      "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-analyze-query-processing",
+      "retrieved": "2026-12-21"
     }
   }
 }

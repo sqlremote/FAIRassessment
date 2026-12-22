@@ -1,6 +1,6 @@
 # Fabric AI Readiness Assessment — methodology
 
-Rule pack `2026.09.1` · 138 rules · 15 areas · spec `1.0.0`
+Rule pack `2026.12.1` · 164 rules · 16 areas · 22 pre-checks · spec `1.1.0`
 
 ## What this measures
 
@@ -30,7 +30,7 @@ Every rule is a JSON object. The fields that matter when you extend the pack:
 | Field | Purpose |
 |---|---|
 | `id` | `AAA-000`. Area prefix plus sequence. Use your own prefix (`ORG-001`) for custom rules. |
-| `area` | One of the 15 areas. Determines which weight applies and which workbook tab it lands on. |
+| `area` | One of the 16 areas. Determines which weight applies and which workbook tab it lands on. |
 | `requirement` | The normative statement — what must be true. |
 | `rationale` | Why it matters for enablement, answer quality, or query cost. |
 | `severity` | `blocker` \| `critical` \| `high` \| `medium` \| `low`. Drives the scoring weight. |
@@ -42,9 +42,15 @@ Every rule is a JSON object. The fields that matter when you extend the pack:
 | `verified` | `documented` (stated in a cited source), `inferred` (engineering judgement built on cited behaviour), or `community`. |
 | `weightMultiplier` | Optional. Used sparingly to weight a few rules above their severity band. |
 
+### Comparing scores across pack versions
+
+Version `2026.12.1` adds an area and changes the content of existing ones, so its scores are not
+directly comparable with `2026.09.1`. Re-score the old evidence on the new pack before showing a
+trend. New rules start as `unknown`.
+
 ### On `verified`
 
-Read this field before you argue with a threshold. **122 of 138 rules are `documented`** — the requirement is stated in Microsoft documentation and the source is linked. **16 are `inferred`** — reasonable practice built on documented platform behaviour, but not something Microsoft published as a rule. Every numeric threshold that Microsoft did not publish (the 40% verified-answer coverage target, the 90% golden-set promotion gate) is flagged `inferred` and says so in its own unit string. Calibrate those to your risk appetite; treat the `documented` limits as authoritative but re-verify them against current docs, because this platform moves.
+Read this field before you argue with a threshold. **140 of 164 rules are `documented`** — the requirement is stated in Microsoft documentation and the source is linked. **24 are `inferred`** — reasonable practice built on documented platform behaviour, but not something Microsoft published as a rule. Every numeric threshold that Microsoft did not publish (the 40% verified-answer coverage target, the 90% golden-set promotion gate) is flagged `inferred` and says so in its own unit string. Calibrate those to your risk appetite; treat the `documented` limits as authoritative but re-verify them against current docs, because this platform moves.
 
 ## Scoring
 
@@ -66,7 +72,7 @@ overallScore = Σ (areaScore × areaWeight) / Σ areaWeight
 
 Eight rules carry `severity: blocker`. If any of them is `fail` or `unknown`, **overall maturity is forced to level 0 regardless of the numeric score**, and the score is reported for trending only. This exists because the numeric average is misleading when something foundational is missing — a tenant with perfect metadata, no AI data schema and no golden question set can score in the sixties while being entirely unfit to expose to users.
 
-The eight blockers: the Copilot/Azure OpenAI tenant switch (`TEN-001`), cross-geo processing where the region requires it (`TEN-002`), minimum paid SKU (`CAP-001`), same-region agent and sources (`CAP-002`), an explicitly defined AI data schema (`SCH-001`), Q&A enabled on the model (`MET-006`), RLS defined for sensitive data (`SEC-001`), and a golden question set with expected answers (`VAL-001`).
+The eight blockers: the Copilot/Azure OpenAI tenant switch (`TEN-001`), cross-geo processing where the region requires it (`TEN-002`), minimum paid SKU (`CAP-001`), same-region agent and sources (`CAP-002`), an explicitly defined AI data schema (`SCH-001`), Q&A, or its replacement after February 2027, enabled on the model (`MET-006`), RLS defined for sensitive data (`SEC-001`), and a golden question set with expected answers (`VAL-001`).
 
 ### Maturity levels
 
@@ -84,7 +90,16 @@ The eight blockers: the Copilot/Azure OpenAI tenant switch (`TEN-001`), cross-ge
 
 Name the tenant, the capacities, the semantic models and the data agents. An assessment without a scope statement produces a score nobody can act on, because nobody knows what it covers. Record it in the `scope` block of the evidence file or on the workbook's Readme tab.
 
-### 2. Choose your instrument
+### 2. Run the enablement pre-check
+
+`src/precheck.py` confirms the features are switched on. It is read-only and is not part of the
+score. With `--evidence`, it fills in the few rules it can settle and never overwrites a result
+someone has already set. The README covers the options.
+
+A setting that the API does not return is reported as `UNKNOWN`, not as a failure, because
+Microsoft renames and removes preview settings.
+
+### 3. Choose your instrument
 
 **Workbook** — for a walkthrough with people in the room. One tab per area, yellow cells only, live scoring on the Scoring tab. Best when the assessment is a conversation with model owners.
 
@@ -101,7 +116,7 @@ For CI, `--fail-on-blocker` exits 2 when a blocker is unmet and `--fail-under 75
 
 The two instruments compute identical scores — that equivalence is verified, not assumed.
 
-### 3. Collect evidence by method
+### 4. Collect evidence by method
 
 The `check.method` field tells you where to look:
 
@@ -118,7 +133,7 @@ The `check.method` field tells you where to look:
 
 Record *where* the evidence lives, not just the verdict. A `pass` with no evidence reference is an opinion, and it will not survive the next assessment when the person who made the call has moved on.
 
-### 4. Interpret the result
+### 5. Interpret the result
 
 Read in this order:
 
@@ -127,7 +142,7 @@ Read in this order:
 3. **Assessment debt.** A large `unknown` count means the score is not yet a measurement.
 4. **The remediation plan.** Ordered by severity then weight, so working top-down is close to optimal.
 
-### 5. Fix in dependency order
+### 6. Fix in dependency order
 
 The rules have a natural sequence, and the documented implementation workflow follows it:
 
@@ -144,14 +159,15 @@ If the presenting symptom is "it scans everything before answering", work these 
 | 1 | `SCH-001` | Does an AI data schema exist at all, or is the full model exposed? |
 | 2 | `SCH-005` | Is `AgentSchemaReduced` appearing? The platform is already truncating for you. |
 | 3 | `PRF-003` | Capture the generated DAX and trace it. Measure actual scan breadth per question. |
-| 4 | `AGT-001` | Do source instructions state default filters, grain and join paths? |
-| 5 | `AGT-005` | For KQL and time-series sources, is a default time window enforced? |
-| 6 | `MEA-007` | Are common calculations pre-built, or is the generator composing time intelligence from scratch each time? |
-| 7 | `VER-001` | Are the top recurring questions served by verified answers instead of regenerating? |
-| 8 | `MOD-001` | Is the model a star schema? A flat model makes efficient DAX hard to generate at all. |
-| 9 | `PRF-005` | Measure tokens per question. Trim instructions and examples; exploit cached input at a tenth the rate. |
+| 4 | `INS-002` | For semantic models, are default filters and terms in Prep for AI? |
+| 5 | `AGT-001` | For lakehouse, warehouse and KQL sources, do source instructions state default filters, grain and join paths? |
+| 6 | `AGT-005` | For KQL and time-series sources, is a default time window enforced? |
+| 7 | `MEA-007` | Are common calculations pre-built, or is the generator composing time intelligence from scratch each time? |
+| 8 | `VER-001` | Are the top recurring questions covered by verified answers? |
+| 9 | `MOD-001` | Is the model a star schema? A flat model makes efficient DAX hard to generate at all. |
+| 10 | `PRF-005` | Measure tokens per question. Trim instructions and examples; exploit cached input at a tenth the rate. |
 
-Steps 1–3 diagnose. Steps 4–9 are the fixes, roughly in descending order of effect per unit of effort.
+Steps 1–3 diagnose. Steps 4–10 are the fixes, roughly in descending order of effect per unit of effort.
 
 ## Improving validity and relevance
 
@@ -184,11 +200,11 @@ The builder validates ids, severities, areas, source references and required fie
 
 Stated plainly so nobody mistakes this pack for complete:
 
-- **Automated collectors are not included.** `check.how` describes the procedure for each rule; wiring it to the Fabric APIs, Semantic Link Labs and the Capacity Metrics app is implementation work this pack scopes but does not do.
-- **The platform moves fast.** Several cited features are in preview, and Q&A is announced for retirement in December 2026 while advanced DAX generation currently depends on it (`MET-007` tracks this). Re-verify `documented` limits each quarter.
+- **Automated collectors cover enablement only.** `src/precheck.py` reads tenant settings, capacity and items. For the rest, `check.how` describes the procedure for each rule; wiring it to the Fabric APIs, Semantic Link Labs and the Capacity Metrics app is implementation work this pack scopes but does not do.
+- **The platform moves fast.** Several cited features are in preview, and Q&A is scheduled to retire in February 2027 while instance value indexing currently depends on it (`MET-007` tracks this). Re-verify `documented` limits each quarter.
 - **Two published defaults conflict.** Microsoft's Copilot admin settings page and the Power BI enablement page describe the master Azure OpenAI switch as enabled by default; the data agent tenant settings page lists it as off. `TEN-001` carries a note about this — read your actual tenant state rather than assuming either.
 - **Thresholds for latency, scan breadth and tokens-per-question are deliberately unset.** They depend on your capacity, model size and question mix. The rules require you to set and measure against a budget; they do not invent the number for you.
 
 ## Sources
 
-All 17 sources are listed with URLs in the `sources` block of `AssessmentRules.json` and on the workbook's Sources tab. Every rule cites at least one.
+All 35 sources are listed with URLs in the `sources` block of `AssessmentRules.json` and on the workbook's Sources tab. Every rule cites at least one.
